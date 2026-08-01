@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{
           __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.classList.add('dark');}catch(e){}})();`
         }} />
+        <script src="https://t.contentsquare.net/uxa/2865334d60386.js" defer></script>
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
