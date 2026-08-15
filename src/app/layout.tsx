@@ -67,10 +67,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: BASE_URL,
-  },
-  verification: {
-    google: "YOUR_GOOGLE_SEARCH_CONSOLE_TOKEN",
-  },
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
