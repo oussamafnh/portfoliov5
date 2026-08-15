@@ -2,25 +2,25 @@
 
 :root {
   --background: #f6f6f4;
-  --foreground: #3b3a3a;
+  --foreground: #1a1a1a;
   --main: #059669;
-  --secondary: #3b3a3a;
-  --nav-bg: #3b3a3a;
+  --secondary: #1a1a1a;
+  --nav-bg: #bbb9b9;
   --nav-item-active-bg: #f6f6f4;
-  --nav-item-active-text: #3b3a3a;
-  --nav-item-inactive-text: #737373;
-  --logo-fill: #3b3a3a;
+  --nav-item-active-text: #1a1a1a;
+  --nav-item-inactive-text: #1a1a1a;
+  --logo-fill: #1a1a1a;
 }
 
 .dark {
-  --background: #0d0d0d;
+  --background: #111111;
   --foreground: #f6f6f4;
   --main: #10b981;
   --secondary: #f6f6f4;
-  --nav-bg: #171717;
+  --nav-bg: #4f4f4f;
   --nav-item-active-bg: #f6f6f4;
-  --nav-item-active-text: #0d0d0d;
-  --nav-item-inactive-text: #525252;
+  --nav-item-active-text: #111111;
+  --nav-item-inactive-text: #f6f6f4;
   --logo-fill: #f6f6f4;
 }
 
@@ -37,4 +37,20 @@ body {
   color: var(--foreground);
   font-family: var(--font-funnel), Arial, Helvetica, sans-serif;
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.3s ease;
+}
+
+body.project-hovered::after {
+  opacity: 0.15;
 }

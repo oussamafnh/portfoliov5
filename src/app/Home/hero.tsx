@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-const heroTag = "Available for full-time opportunities";
+// const heroTag = "Available for full-time opportunities";
 
 const stats = [
   { value: "3+", label: "Years of Experience" },
@@ -51,7 +51,17 @@ const stacks = {
       name: "Next.js",
       color: "#ffffff",
       svg: (
-        <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M64 0C28.7 0 0 28.7 0 64s28.7 64 64 64c11.2 0 21.7-2.9 30.8-7.9L48.4 55.3v36.6h-6.8V41.8h6.8l50.5 75.8C116.4 106.2 128 86.5 128 64c0-35.3-28.7-64-64-64zm22.1 84.6l-7.5-11.3V41.8h7.5v42.8z" /></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clipPath="url(#clip0_16_2)">
+            <path d="M10 0C4.48438 0 0 4.48438 0 10C0 15.5156 4.48438 20 10 20C11.75 20 13.3906 19.5469 14.8125 18.7656L7.5625 8.64062V14.3594H6.5V6.53125H7.5625L15.4531 18.375C18.1875 16.5937 20 13.5156 20 10C20 4.48438 15.5156 0 10 0ZM13.4531 13.2187L12.2812 11.4531V6.53125H13.4531V13.2187Z" fill="#F05032" />
+          </g>
+          <defs>
+            <clipPath id="clip0_16_2">
+              <rect width="20" height="20" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+
       ),
     },
     {
@@ -85,7 +95,9 @@ const stacks = {
       name: "Express.js",
       color: "#ffffff",
       svg: (
-        <svg width="20" height="20" viewBox="0 0 128 128"><path d="M126.67 98.44c-4.56 1.16-7.38.05-9.91-3.75-5.68-8.51-11.95-16.63-18-24.9-.78-1.07-1.59-2.12-2.6-3.45C89 76 81.85 85.2 75.14 94.77c-2.4 3.42-4.92 4.91-9.4 3.7l26.92-36.13L67.6 29.71c4.31-.84 7.29-.41 9.93 3.45 5.83 8.52 12.26 16.63 18.67 25.21 6.45-8.55 12.8-16.67 18.8-25.11 2.41-3.42 5-4.72 9.33-3.46-3.28 4.35-6.49 8.63-9.72 12.88-4.36 5.73-8.64 11.53-13.16 17.14-1.61 2-1.35 3.3.09 5.19C109.9 76 118.16 87.1 126.67 98.44zM1.33 61.74c.72-3.61 1.2-7.29 2.2-10.83 6-21.43 30.6-30.34 47.5-17.06C60.93 41.64 63.39 52.62 62.9 65H7.1c-.84 22.21 15.15 35.62 35.53 28.78 7.15-2.4 11.36-8 13.47-15 1.07-3.51 2.84-4.06 6.14-3.06-1.69 8.76-5.52 16.08-13.52 20.66-12 6.86-29.13 4.64-38.14-4.89C5.26 85.89 3 78.92 2 71.39c-.15-1.2-.46-2.38-.7-3.57q.03-3.04.03-6.08zm5.87-1.49h50.43c-.33-16.06-10.33-27.47-24-27.57-15-.12-25.78 11.02-26.43 27.57z" /></svg>
+        <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.5891 11.0686C18.8766 11.2499 18.4359 11.0764 18.0406 10.4827C17.1531 9.15298 16.1734 7.88423 15.2281 6.59204C15.1062 6.42486 14.9797 6.26079 14.8219 6.05298C13.7031 7.56236 12.5859 8.99986 11.5375 10.4952C11.1625 11.0295 10.7687 11.2624 10.0687 11.0733L14.275 5.42798L10.3594 0.329544C11.0328 0.198294 11.4984 0.265482 11.9109 0.868607C12.8219 2.19986 13.8266 3.46704 14.8281 4.80767C15.8359 3.47173 16.8281 2.20298 17.7656 0.884232C18.1422 0.349857 18.5469 0.146732 19.2234 0.343607C18.7109 1.02329 18.2094 1.69204 17.7047 2.35611C17.0234 3.25142 16.3547 4.15767 15.6484 5.03423C15.3969 5.34673 15.4375 5.54986 15.6625 5.84517C16.9687 7.56236 18.2594 9.29673 19.5891 11.0686ZM0.00468751 5.33423C0.117188 4.77017 0.192188 4.19517 0.348438 3.64204C1.28594 0.293607 5.12969 -1.09858 7.77031 0.976419C9.31719 2.19361 9.70156 3.90923 9.625 5.84361H0.90625C0.775 9.31392 3.27344 11.4092 6.45781 10.3405C7.575 9.96548 8.23281 9.09048 8.5625 7.99673C8.72969 7.44829 9.00625 7.36236 9.52188 7.51861C9.25781 8.88736 8.65938 10.0311 7.40938 10.7467C5.53438 11.8186 2.85781 11.4717 1.45 9.98267C0.61875 9.10767 0.265625 8.01861 0.109375 6.84204C0.0859375 6.65454 0.0375 6.47017 0 6.28423C0.003125 5.96757 0.00468751 5.6509 0.00468751 5.33423ZM0.921875 5.10142H8.80156C8.75 2.59204 7.1875 0.809232 5.05156 0.793607C2.70781 0.774857 1.02344 2.51548 0.921875 5.10142Z" fill="#F05032" />
+        </svg>
 
       ),
     },
@@ -113,7 +125,7 @@ const stacks = {
       svg: (
         <svg width="20" height="20" viewBox="-27 0 310 310" version="1.1" preserveAspectRatio="xMidYMid">
           <g>
-            <path d="M254.312882,235.518775 L148.000961,9.74987264 C145.309805,4.08935083 139.731924,0.359884549 133.472618,0.0359753113 C127.198908,-0.384374336 121.212054,2.71925839 117.939655,8.08838662 L2.63252565,194.847143 C-0.947129465,200.604248 -0.871814894,207.912774 2.8257217,213.594888 L59.2003287,300.896318 C63.5805009,307.626626 71.8662281,310.673635 79.5631922,308.384597 L243.161606,259.992851 C248.145475,258.535702 252.252801,254.989363 254.421072,250.271225 C256.559881,245.57581 256.523135,240.176915 254.32061,235.511047 L254.312882,235.518775 Z M230.511129,245.201761 L91.6881763,286.252058 C87.4533189,287.511696 83.388474,283.840971 84.269448,279.567474 L133.866738,42.0831633 C134.794079,37.6396542 140.929985,36.9364206 142.869673,41.0476325 L234.684164,236.021085 C235.505704,237.779423 235.515611,239.809427 234.711272,241.575701 C233.906934,243.341974 232.369115,244.667163 230.503401,245.201761 L230.511129,245.201761 Z" fill="#000000" fillRule="nonzero">
+            <path d="M254.312882,235.518775 L148.000961,9.74987264 C145.309805,4.08935083 139.731924,0.359884549 133.472618,0.0359753113 C127.198908,-0.384374336 121.212054,2.71925839 117.939655,8.08838662 L2.63252565,194.847143 C-0.947129465,200.604248 -0.871814894,207.912774 2.8257217,213.594888 L59.2003287,300.896318 C63.5805009,307.626626 71.8662281,310.673635 79.5631922,308.384597 L243.161606,259.992851 C248.145475,258.535702 252.252801,254.989363 254.421072,250.271225 C256.559881,245.57581 256.523135,240.176915 254.32061,235.511047 L254.312882,235.518775 Z M230.511129,245.201761 L91.6881763,286.252058 C87.4533189,287.511696 83.388474,283.840971 84.269448,279.567474 L133.866738,42.0831633 C134.794079,37.6396542 140.929985,36.9364206 142.869673,41.0476325 L234.684164,236.021085 C235.505704,237.779423 235.515611,239.809427 234.711272,241.575701 C233.906934,243.341974 232.369115,244.667163 230.503401,245.201761 L230.511129,245.201761 Z" fill="#FF6C37" fillRule="nonzero">
 
             </path>
           </g>
@@ -215,8 +227,23 @@ const stacks = {
         </svg>
       ),
     },
+    {
+      name: "Figma",
+      color: "#FF6C37",
+      svg: (
+        <svg width="20" height="20" viewBox="0 0 128 128"><path fill="#0acf83" d="M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0" /><path fill="#a259ff" d="M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0" /><path fill="#f24e1e" d="M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0" /><path fill="#ff7262" d="M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0" /><path fill="#1abcfe" d="M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0" /></svg>
+      ),
+    },
+    {
+      name: "Claude",
+      color: "#FF6C37",
+      svg: (
+        <svg width="20" height="20" viewBox="0 0 100 100" fill="hsl(14.8, 63.1%, 59.6%)"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z" /></svg>
+      ),
+    },
   ],
 };
+
 
 function RevealOnScroll({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -233,32 +260,37 @@ function RevealOnScroll({ children, delay = 0 }: { children: React.ReactNode; de
   );
 }
 
-function FadeOnScroll({ children, className }: { children: React.ReactNode; className?: string }) {
+function FadeWhenVisible({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["end 0.25", "end 0.0"],
+  const isInView = useInView(ref, {
+    once: false,
+    margin: "-10% 0px -10% 0px",
   });
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, -30]);
   return (
-    <motion.div ref={ref} style={{ opacity, y }} className={className}>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
       {children}
     </motion.div>
   );
 }
 
-function SlideDownOnScroll({ children, className }: { children: React.ReactNode; className?: string }) {
+function SlideWhenVisible({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["end 0.25", "end 0.0"],
+  const isInView = useInView(ref, {
+    once: false,
+    margin: "-10% 0px -10% 0px",
   });
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, "105%"]);
   return (
     <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
-      <motion.div style={{ opacity, y }}>
+      <motion.div
+        animate={isInView ? { y: 0, opacity: 1 } : { y: "105%", opacity: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
         {children}
       </motion.div>
     </div>
@@ -267,26 +299,30 @@ function SlideDownOnScroll({ children, className }: { children: React.ReactNode;
 
 function TechPill({ name, color, svg }: { name: string; color: string; svg: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 mr-3 py-2  transition-colors duration-200 w-fit">
+    <div className="flex items-center gap-2 mr-3 py-2 transition-colors duration-200 w-fit">
       <span style={{ color }}>{svg}</span>
       <span className="text-[12px] font-medium text-[var(--foreground)]/70 whitespace-nowrap">{name}</span>
     </div>
   );
 }
 
+const mobileStats = [
+  { value: "3+", label: "Years of Experience" },
+  { value: "20+", label: "Completed Projects" },
+  { value: "6K+", label: "Hours Worked" },
+];
+
 export default function Hero() {
   return (
     <section className="relative flex flex-col bg-[var(--background)]">
 
       <div className="hidden lg:flex w-[78%] mx-auto" style={{ height: "200vh" }}>
-
         <div className="flex flex-col w-[70%]">
-
           <div className="flex flex-col justify-between h-screen py-40">
             <div />
             <div className="flex flex-col gap-10">
               <div>
-                <SlideDownOnScroll>
+                <SlideWhenVisible>
                   <motion.h1
                     className="font-black uppercase leading-[0.82] tracking-tighter text-[clamp(38px,7vw,100px)] text-[var(--main)]"
                     initial={{ y: "105%" }}
@@ -295,8 +331,8 @@ export default function Hero() {
                   >
                     Software
                   </motion.h1>
-                </SlideDownOnScroll>
-                <SlideDownOnScroll>
+                </SlideWhenVisible>
+                <SlideWhenVisible>
                   <motion.h1
                     className="font-black uppercase leading-[0.82] tracking-tighter text-[clamp(38px,7vw,100px)] text-[var(--secondary)]"
                     initial={{ y: "105%" }}
@@ -305,9 +341,9 @@ export default function Hero() {
                   >
                     Engineer
                   </motion.h1>
-                </SlideDownOnScroll>
+                </SlideWhenVisible>
               </div>
-              <FadeOnScroll>
+              <FadeWhenVisible>
                 <motion.p
                   className="font-light leading-relaxed text-[clamp(14px,1.3vw,17px)] text-[var(--foreground)]/60 max-w-xl"
                   initial={{ opacity: 0, y: 18 }}
@@ -318,8 +354,8 @@ export default function Hero() {
                   <strong className="font-bold text-[var(--foreground)]">Oussama Fannah</strong>
                   , a software engineer based in Sale, Rabat. I build modern web applications, from frontend architecture to backend systems and everything in between.
                 </motion.p>
-              </FadeOnScroll>
-              <FadeOnScroll>
+              </FadeWhenVisible>
+              <FadeWhenVisible>
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -327,43 +363,42 @@ export default function Hero() {
                 >
                   <LetsCallButton />
                 </motion.div>
-              </FadeOnScroll>
+              </FadeWhenVisible>
             </div>
-            <FadeOnScroll>
+            <FadeWhenVisible>
               <motion.div
                 className="flex items-center gap-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.1, duration: 0.7, ease: "easeOut" }}
               >
-                <span className="relative flex h-2 w-2 flex-shrink-0">
+                {/* <span className="relative flex h-2 w-2 flex-shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[var(--main)]" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--main)]" />
                 </span>
                 <span className="font-mono tracking-wide text-[clamp(11px,1vw,13px)] text-[var(--main)]">
                   {heroTag}
-                </span>
+                </span> */}
               </motion.div>
-            </FadeOnScroll>
+            </FadeWhenVisible>
           </div>
 
           <div id="me" className="flex flex-col h-screen py-20 gap-16 pr-16 justify-center">
             <div className="flex flex-col gap-0">
               {bioLines.map((line, i) => (
-                <FadeOnScroll key={i}>
+                <FadeWhenVisible key={i}>
                   <RevealOnScroll delay={i * 0.08}>
                     <p className="font-light leading-[1.8] text-[clamp(14px,1.2vw,17px)] text-[var(--foreground)]/65">
                       {line}
                     </p>
                   </RevealOnScroll>
-                </FadeOnScroll>
+                </FadeWhenVisible>
               ))}
             </div>
-
             <div className="flex flex-col gap-10">
-              <FadeOnScroll>
+              <FadeWhenVisible>
                 <RevealOnScroll>
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
                     <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--main)]">Frontend</span>
                     <div className="flex flex-wrap gap-3">
                       {stacks.frontend.map((t, i) => (
@@ -374,12 +409,11 @@ export default function Hero() {
                     </div>
                   </div>
                 </RevealOnScroll>
-              </FadeOnScroll>
-
-              <FadeOnScroll>
+              </FadeWhenVisible>
+              <FadeWhenVisible>
                 <div className="flex gap-10">
                   <RevealOnScroll>
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-1">
                       <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--main)]">Database</span>
                       <div className="flex flex-row flex-wrap gap-2">
                         {stacks.database.map((t, i) => (
@@ -390,9 +424,8 @@ export default function Hero() {
                       </div>
                     </div>
                   </RevealOnScroll>
-
                   <RevealOnScroll>
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-1">
                       <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--main)]">Backend</span>
                       <div className="flex flex-row flex-wrap gap-2">
                         {stacks.backend.map((t, i) => (
@@ -404,11 +437,10 @@ export default function Hero() {
                     </div>
                   </RevealOnScroll>
                 </div>
-              </FadeOnScroll>
-
-              <FadeOnScroll>
+              </FadeWhenVisible>
+              <FadeWhenVisible>
                 <RevealOnScroll>
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1">
                     <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--main)]">Tools</span>
                     <div className="flex flex-wrap gap-3">
                       {stacks.tools.map((t, i) => (
@@ -419,10 +451,9 @@ export default function Hero() {
                     </div>
                   </div>
                 </RevealOnScroll>
-              </FadeOnScroll>
+              </FadeWhenVisible>
             </div>
           </div>
-
         </div>
 
         <div className="w-[30%] sticky top-0 h-screen flex flex-col justify-end items-end pb-40 pl-8">
@@ -444,43 +475,47 @@ export default function Hero() {
             ))}
           </motion.div>
         </div>
-
       </div>
 
-      <div className="flex lg:hidden flex-col min-h-screen bg-[var(--background)]">
-        <motion.div
-          className="w-full h-1 bg-[var(--main)]"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          style={{ transformOrigin: "left" }}
-        />
-        <div className="flex flex-col flex-1 px-6 pt-24 pb-10 justify-between">
-          <div className="flex flex-col gap-6">
+      {/* MOBILE */}
+      <div className="flex lg:hidden flex-col bg-[var(--background)]">
+
+        <div className="flex flex-col min-h-screen px-6 pt-24 pb-10">
+          <div className="flex-1 flex flex-col justify-center gap-8">
             <div>
-              {["Soft", "ware", "Engi", "neer"].map((chunk, i) => (
-                <div key={chunk} className="overflow-hidden">
-                  <motion.h1
-                    className={`font-black uppercase leading-[0.82] tracking-tighter text-[clamp(52px,14vw,80px)] ${i < 2 ? "text-[var(--main)]" : "text-[var(--secondary)]"}`}
-                    initial={{ y: "105%" }}
-                    animate={{ y: 0 }}
-                    transition={{ delay: 0.15 + i * 0.07, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    {chunk}
-                  </motion.h1>
-                </div>
-              ))}
+              <div className="overflow-hidden">
+                <motion.h1
+                  className="font-black uppercase leading-[0.82] tracking-tighter text-[clamp(52px,14vw,80px)] text-[var(--main)]"
+                  initial={{ y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{ delay: 0.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  Software
+                </motion.h1>
+              </div>
+              <div className="overflow-hidden">
+                <motion.h1
+                  className="font-black uppercase leading-[0.82] tracking-tighter text-[clamp(52px,14vw,80px)] text-[var(--secondary)]"
+                  initial={{ y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{ delay: 0.18, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  Engineer
+                </motion.h1>
+              </div>
             </div>
+
             <motion.p
-              className="font-light leading-relaxed text-[15px] text-[var(--foreground)]/60 max-w-xs"
+              className="font-light leading-relaxed text-[15px] text-[var(--foreground)]/60"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.7, ease: "easeOut" }}
             >
               Hi! I&apos;m{" "}
               <strong className="font-bold text-[var(--foreground)]">Oussama Fannah</strong>
-              , building modern web apps from Sale, Rabat.
+              , a software engineer based in Sale, Rabat. I build modern web applications, from frontend architecture to backend systems and everything in between.
             </motion.p>
+
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -489,34 +524,94 @@ export default function Hero() {
               <LetsCallButton />
             </motion.div>
           </div>
-          <div className="flex flex-col gap-6 mt-10">
+
+          <div className="flex flex-col gap-4">
             <motion.div
               className="grid grid-cols-3 gap-4 border-t border-[var(--foreground)]/10 pt-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1, duration: 0.7, ease: "easeOut" }}
             >
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col gap-1">
-                  <span className="font-light text-[11px] text-[var(--foreground)]/40 leading-tight">{s.label}</span>
-                  <span className="font-black text-[18px] tabular-nums text-[var(--main)] leading-none">{s.value}</span>
+              {mobileStats.map((s) => (
+                <div key={s.label} className="flex flex-col items-center gap-1 text-center">
+                  <span className="font-black text-[22px] tabular-nums text-[var(--main)] leading-none">{s.value}</span>
+                  <span className="font-light text-[10px] text-[var(--foreground)]/40 leading-tight">{s.label}</span>
                 </div>
               ))}
             </motion.div>
             <motion.div
-              className="flex items-center gap-2"
+              className="flex items-center justify-center gap-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.15, duration: 0.7, ease: "easeOut" }}
             >
-              <span className="relative flex h-2 w-2 flex-shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[var(--main)]" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--main)]" />
+              <span className="relative flex h-1.5 w-1.5 flex-shrink-0">
+                {/* <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[var(--main)]" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--main)]" /> */}
               </span>
-              <span className="font-mono text-[11px] tracking-wide text-[var(--main)]">{heroTag}</span>
+              {/* <span className="font-mono text-[10px] tracking-wide text-[var(--main)]">{heroTag}</span> */}
             </motion.div>
           </div>
         </div>
+
+        <div id="me" className="flex flex-col px-6 py-16 gap-10 border-t border-[var(--foreground)]/8">
+          <div className="flex flex-col gap-3">
+            {bioLines.map((line, i) => (
+              <RevealOnScroll key={i} delay={i * 0.06}>
+                <p className="font-light leading-[1.75] text-[14px] text-[var(--foreground)]/65">
+                  {line}
+                </p>
+              </RevealOnScroll>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <RevealOnScroll>
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Frontend</span>
+                <div className="flex flex-wrap">
+                  {stacks.frontend.map((t) => (
+                    <TechPill key={t.name} {...t} />
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delay={0.05}>
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Backend</span>
+                <div className="flex flex-wrap">
+                  {stacks.backend.map((t) => (
+                    <TechPill key={t.name} {...t} />
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delay={0.1}>
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Database</span>
+                <div className="flex flex-wrap">
+                  {stacks.database.map((t) => (
+                    <TechPill key={t.name} {...t} />
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delay={0.15}>
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Tools</span>
+                <div className="flex flex-wrap">
+                  {stacks.tools.map((t) => (
+                    <TechPill key={t.name} {...t} />
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+          </div>
+        </div>
+
       </div>
 
     </section>

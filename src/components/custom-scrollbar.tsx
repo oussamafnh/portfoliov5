@@ -1,6 +1,9 @@
 "use client";
 
 import { motion, useScroll, useSpring } from "framer-motion";
+import { usePathname } from "next/navigation";
+
+const FULL_WIDTH_ROUTES = ["/linktree"];
 
 export default function CustomScrollbar() {
   const { scrollYProgress } = useScroll();
@@ -9,6 +12,10 @@ export default function CustomScrollbar() {
     damping: 20,
     restDelta: 0.001,
   });
+
+  const pathname = usePathname();
+
+  if (FULL_WIDTH_ROUTES.includes(pathname)) return null;
 
   return (
     <>

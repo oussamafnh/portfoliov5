@@ -4,6 +4,9 @@ import "./globals.css";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import CustomScrollbar from "@/components/custom-scrollbar";
+import MobileNavbar from "@/components/MobileNavbar";
+import CustomCursor from "@/components/CustomCursor";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const funnelDisplay = localFont({
   src: "./assets/FunnelDisplay-Medium.ttf",
@@ -11,24 +14,83 @@ const funnelDisplay = localFont({
   display: "swap",
 });
 
+const BASE_URL = "https://oussamafnh.dev";
+
 export const metadata: Metadata = {
-  title: "Oussama Fannah",
-  description: "Software engineer based in Salé, Rabat.",
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: "Oussama Fannah | Software Engineer",
+    template: "%s | Oussama Fannah",
+  },
+  description: "Software engineer based in Salé, Rabat. Building clean, performant web experiences.",
+  keywords: ["software engineer", "web developer", "full stack", "Next.js", "React", "Salé", "Rabat", "Morocco"],
+  authors: [{ name: "Oussama Fannah", url: BASE_URL }],
+  creator: "Oussama Fannah",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: BASE_URL,
+    siteName: "Oussama Fannah",
+    title: "Oussama Fannah | Software Engineer",
+    description: "Software engineer based in Salé, Rabat. Building clean, performant web experiences.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Oussama Fannah | Software Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Oussama Fannah | Software Engineer",
+    description: "Software engineer based in Salé, Rabat.",
+    images: ["/og-image.png"],
+    creator: "@OTFnnh",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: BASE_URL,
+  },
+  verification: {
+    google: "YOUR_GOOGLE_SEARCH_CONSOLE_TOKEN",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={funnelDisplay.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{
-          __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.classList.add('dark');}catch(e){}})();`
-        }} />
-        <script src="https://t.contentsquare.net/uxa/2865334d60386.js" defer></script>
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning>
+        <GoogleTagManager gtmId="GTM-XXXXXXX" />
         <ThemeProvider>
+          <CustomCursor />
           {children}
           <Navbar />
+          <MobileNavbar />
           <CustomScrollbar />
         </ThemeProvider>
       </body>

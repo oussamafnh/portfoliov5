@@ -74,8 +74,11 @@ export default function Contact() {
     const [focused, setFocused] = useState<string | null>(null);
     const [sent, setSent] = useState(false);
     const [form, setForm] = useState({ name: "", email: "", message: "" });
+
     const sectionRef = useRef<HTMLDivElement>(null);
+    const mobileSectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: false, margin: "0px 0px -100px 0px" });
+    const mobileIsInView = useInView(mobileSectionRef, { once: false, margin: "0px 0px -100px 0px" });
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -86,20 +89,18 @@ export default function Contact() {
 
     return (
         <section id="contact" className="relative bg-[var(--background)] flex flex-col" style={{ minHeight: "100vh" }}>
-            <div className="w-[78%] mx-auto flex items-center flex-1">
-                <div className="w-full flex flex-col lg:flex-row gap-24 lg:gap-0" ref={sectionRef}>
 
-                    <div className="flex flex-col justify-between lg:w-[50%] lg:pr-20 gap-16">
+            {/* DESKTOP */}
+            <div className="hidden lg:flex w-[78%] mx-auto items-center flex-1">
+                <div className="w-full flex flex-row gap-0" ref={sectionRef}>
+                    <div className="flex flex-col justify-between w-[50%] pr-20 gap-16">
                         <div className="flex flex-col gap-8">
                             <div className="flex flex-col">
                                 {["LET'S BUILD", "SOMETHING"].map((word, i) => (
                                     <div key={word} className="overflow-hidden">
                                         <motion.h2
                                             className="font-black uppercase leading-[0.85] tracking-tighter"
-                                            style={{
-                                                fontSize: "clamp(36px, 5.5vw, 76px)",
-                                                color: i === 1 ? "var(--main)" : "var(--foreground)",
-                                            }}
+                                            style={{ fontSize: "clamp(36px, 5.5vw, 76px)", color: i === 1 ? "var(--main)" : "var(--foreground)" }}
                                             initial={{ y: "105%" }}
                                             animate={isInView ? { y: 0 } : { y: "105%" }}
                                             transition={{ delay: 0.05 + i * 0.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
@@ -109,7 +110,6 @@ export default function Contact() {
                                     </div>
                                 ))}
                             </div>
-
                             <RevealOnScroll delay={0.3}>
                                 <div className="flex flex-col gap-3">
                                     {contacts.map((item) => (
@@ -120,18 +120,13 @@ export default function Contact() {
                                             whileHover={{ x: 6 }}
                                             transition={{ type: "spring", stiffness: 300, damping: 28 }}
                                         >
-                                            <span className="text-[var(--foreground)]/35 group-hover:text-[var(--main)] transition-colors duration-200 flex-shrink-0">
-                                                {item.icon}
-                                            </span>
-                                            <span className="font-mono text-[13px] tracking-wide text-[var(--foreground)]/60 group-hover:text-[var(--main)] transition-colors duration-200">
-                                                {item.label}
-                                            </span>
+                                            <span className="text-[var(--foreground)]/35 group-hover:text-[var(--main)] transition-colors duration-200 flex-shrink-0">{item.icon}</span>
+                                            <span className="font-mono text-[13px] tracking-wide text-[var(--foreground)]/60 group-hover:text-[var(--main)] transition-colors duration-200">{item.label}</span>
                                         </motion.a>
                                     ))}
                                 </div>
                             </RevealOnScroll>
                         </div>
-
                         <RevealOnScroll delay={0.5}>
                             <div className="flex items-center gap-4">
                                 {socials.map((s, i) => (
@@ -155,7 +150,7 @@ export default function Contact() {
                         </RevealOnScroll>
                     </div>
 
-                    <div className="lg:w-[50%] lg:pl-20">
+                    <div className="w-[50%] pl-20">
                         <RevealOnScroll delay={0.2}>
                             <form onSubmit={handleSubmit} className="flex flex-col gap-10">
                                 {[
@@ -163,82 +158,123 @@ export default function Contact() {
                                     { id: "email", label: "EMAIL", type: "email", placeholder: "your@email.com" },
                                 ].map((field) => (
                                     <div key={field.id} className="flex flex-col gap-2">
-                                        <label
-                                            htmlFor={field.id}
-                                            className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200"
-                                            style={{ color: focused === field.id ? "var(--main)" : "var(--foreground)", opacity: focused === field.id ? 1 : 0.35 }}
-                                        >
-                                            {field.label}
-                                        </label>
+                                        <label htmlFor={field.id} className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === field.id ? "var(--main)" : "var(--foreground)", opacity: focused === field.id ? 1 : 0.35 }}>{field.label}</label>
                                         <div className="relative">
-                                            <input
-                                                id={field.id}
-                                                type={field.type}
-                                                placeholder={field.placeholder}
-                                                value={form[field.id as keyof typeof form]}
-                                                onChange={(e) => setForm({ ...form, [field.id]: e.target.value })}
-                                                onFocus={() => setFocused(field.id)}
-                                                onBlur={() => setFocused(null)}
-                                                required
-                                                className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px]"
-                                            />
+                                            <input id={field.id} type={field.type} placeholder={field.placeholder} value={form[field.id as keyof typeof form]} onChange={(e) => setForm({ ...form, [field.id]: e.target.value })} onFocus={() => setFocused(field.id)} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px]" />
                                             <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
-                                            <motion.div
-                                                className="absolute bottom-0 left-0 h-px bg-[var(--main)]"
-                                                animate={{ width: focused === field.id ? "100%" : "0%" }}
-                                                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                                            />
+                                            <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === field.id ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
                                         </div>
                                     </div>
                                 ))}
-
                                 <div className="flex flex-col gap-2">
-                                    <label
-                                        htmlFor="message"
-                                        className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200"
-                                        style={{ color: focused === "message" ? "var(--main)" : "var(--foreground)", opacity: focused === "message" ? 1 : 0.35 }}
-                                    >
-                                        MESSAGE
-                                    </label>
+                                    <label htmlFor="message" className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === "message" ? "var(--main)" : "var(--foreground)", opacity: focused === "message" ? 1 : 0.35 }}>MESSAGE</label>
                                     <div className="relative">
-                                        <textarea
-                                            id="message"
-                                            placeholder="Tell me about your project..."
-                                            rows={5}
-                                            value={form.message}
-                                            onChange={(e) => setForm({ ...form, message: e.target.value })}
-                                            onFocus={() => setFocused("message")}
-                                            onBlur={() => setFocused(null)}
-                                            required
-                                            className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px] resize-none"
-                                        />
+                                        <textarea id="message" placeholder="Tell me about your project..." rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} onFocus={() => setFocused("message")} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px] resize-none" />
                                         <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
-                                        <motion.div
-                                            className="absolute bottom-0 left-0 h-px bg-[var(--main)]"
-                                            animate={{ width: focused === "message" ? "100%" : "0%" }}
-                                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                                        />
+                                        <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === "message" ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
                                     </div>
                                 </div>
-
                                 <div className="flex items-center justify-between">
-                                    <motion.span
-                                        className="font-mono text-[11px] tracking-wide"
-                                        animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 8, color: "var(--main)" }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        Sent. Talk soon.
-                                    </motion.span>
+                                    <motion.span className="font-mono text-[11px] tracking-wide" animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 8, color: "var(--main)" }} transition={{ duration: 0.3 }}>Sent. Talk soon.</motion.span>
                                     <SendButton sent={sent} />
                                 </div>
                             </form>
                         </RevealOnScroll>
                     </div>
-
                 </div>
             </div>
 
-            <div className="w-full flex justify-center pb-8">
+            {/* MOBILE */}
+            <div className="flex lg:hidden flex-col flex-1 px-6 pt-20 pb-10 gap-12" ref={mobileSectionRef}>
+
+                <div className="flex flex-col gap-2">
+                    {["LET'S BUILD", "SOMETHING"].map((word, i) => (
+                        <div key={word} className="overflow-hidden">
+                            <motion.h2
+                                className="font-black uppercase leading-[0.82] tracking-tighter"
+                                style={{ fontSize: "clamp(66px, 10vw, 60px)", color: i === 1 ? "var(--main)" : "var(--foreground)" }}
+                                initial={{ y: "105%" }}
+                                animate={mobileIsInView ? { y: 0 } : { y: "105%" }}
+                                transition={{ delay: 0.05 + i * 0.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                            >
+                                {word}
+                            </motion.h2>
+                        </div>
+                    ))}
+                </div>
+
+                <RevealOnScroll delay={0.3}>
+                    <div className="flex flex-col gap-3 border-t border-[var(--foreground)]/8 pt-6">
+                        {contacts.map((item) => (
+                            <motion.a
+                                key={item.href}
+                                href={item.href}
+                                className="group flex items-center gap-3"
+                                whileHover={{ x: 4 }}
+                                transition={{ type: "spring", stiffness: 300, damping: 28 }}
+                            >
+                                <span className="text-[var(--foreground)]/35 group-hover:text-[var(--main)] transition-colors duration-200 flex-shrink-0">{item.icon}</span>
+                                <span className="font-mono text-[12px] tracking-wide text-[var(--foreground)]/55 group-hover:text-[var(--main)] transition-colors duration-200">{item.label}</span>
+                            </motion.a>
+                        ))}
+                    </div>
+                </RevealOnScroll>
+
+                <RevealOnScroll delay={0.1}>
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+                        {[
+                            { id: "name", label: "NAME", type: "text", placeholder: "Your name" },
+                            { id: "email", label: "EMAIL", type: "email", placeholder: "your@email.com" },
+                        ].map((field) => (
+                            <div key={field.id} className="flex flex-col gap-2">
+                                <label htmlFor={`mobile-${field.id}`} className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === `mobile-${field.id}` ? "var(--main)" : "var(--foreground)", opacity: focused === `mobile-${field.id}` ? 1 : 0.35 }}>{field.label}</label>
+                                <div className="relative">
+                                    <input id={`mobile-${field.id}`} type={field.type} placeholder={field.placeholder} value={form[field.id as keyof typeof form]} onChange={(e) => setForm({ ...form, [field.id]: e.target.value })} onFocus={() => setFocused(`mobile-${field.id}`)} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px]" />
+                                    <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
+                                    <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === `mobile-${field.id}` ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
+                                </div>
+                            </div>
+                        ))}
+                        <div className="flex flex-col gap-2">
+                            <label htmlFor="mobile-message" className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === "mobile-message" ? "var(--main)" : "var(--foreground)", opacity: focused === "mobile-message" ? 1 : 0.35 }}>MESSAGE</label>
+                            <div className="relative">
+                                <textarea id="mobile-message" placeholder="Tell me about your project..." rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} onFocus={() => setFocused("mobile-message")} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px] resize-none" />
+                                <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
+                                <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === "mobile-message" ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
+                            </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <SendButton sent={sent} />
+                            <motion.span className="font-mono text-[11px] tracking-wide" animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 8, color: "var(--main)" }} transition={{ duration: 0.3 }}>Sent. Talk soon.</motion.span>
+                        </div>
+                    </form>
+                </RevealOnScroll>
+
+                <RevealOnScroll delay={0.5}>
+                    <div className="w-full flex justify-center gap-3 pt-6">
+                        {socials.map((s, i) => (
+                            <motion.a
+                                key={s.label}
+                                href={s.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={s.label}
+                                className="flex items-center justify-center w-10 h-10  text-[var(--foreground)]/40 hover:text-[var(--main)] hover:border-[var(--main)]/40 transition-colors duration-200 cursor-pointer"
+                                whileHover={{ scale: 1.12, y: -2 }}
+                                whileTap={{ scale: 0.95 }}
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={mobileIsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                                transition={{ delay: 0.6 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                            >
+                                {s.svg}
+                            </motion.a>
+                        ))}
+                    </div>
+                </RevealOnScroll>
+
+            </div>
+
+            <div className="hidden md:flex w-full justify-center pb-8 mt-auto">
                 <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--foreground)]/25">
                     Oussama Fannah &copy; 2026
                 </span>

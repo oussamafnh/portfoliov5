@@ -1,0 +1,163 @@
+[
+  {
+    "slug": "trywayli",
+    "title": "Wayli",
+    "website": "https://trywayli.com/",
+    "year": "2026",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "Supabase"
+    ],
+    "role": "software engineer at Flint Solutions",
+    "highlights": [
+      "Landing page and frontend pages UI",
+      "SVG animations and scroll-driven entrance effects",
+      "Full onboarding flow built from zero",
+      "Subscription and plan management with DodoPayments integration"
+    ],
+    "description": "WhatsApp AI that recommends the 3 best-fit venues in the UAE based on what customers are looking for.",
+    "image": "/optimized/trywayli.webp",
+    "popupImage": "/optimized/trywayli.webp"
+  },
+  {
+    "slug": "enovaigroup",
+    "title": "Meryl by ENOVAi",
+    "website": "https://www.enovaigroup.com/",
+    "year": "2026",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "role": "software engineer at Flint Solutions",
+    "highlights": [
+      "Landing page and frontend pages UI",
+      "SVG animations and scroll-driven entrance effects",
+      "Blog and help center documentation management",
+      "Subscription and plan management with DodoPayments integration"
+    ],
+    "description": "AI salesperson built into Shopify stores. Meryl spots hesitant visitors, understands what they need, and closes the sale - 24/7.",
+    "image": "/optimized/meryl.webp",
+    "popupImage": "/optimized/meryl.webp"
+  },
+  {
+    "slug": "ucpe",
+    "title": "UCPE",
+    "website": "https://ucpe.fr/",
+    "year": "2026",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "MySQL"
+    ],
+    "role": "software engineer at Flint Solutions",
+    "highlights": [
+      "Landing page and frontend pages UI",
+      "Product catalogue with categories, filters and product details",
+      "Admin dashboard - products, categories, blogs, orders, clients, promo codes, employees and permissions",
+      "Auth, user profiles, order history and contact management"
+    ],
+    "description": "Event equipment rental platform for furniture, sound, lighting and structures. Built the full stack - from landing page to admin dashboard.",
+    "image": "/optimized/ucpe.webp",
+    "popupImage": "/optimized/ucpe.webp"
+  },
+  {
+    "slug": "ultex",
+    "title": "ULTEx",
+    "website": "https://ultex.ma/",
+    "year": "2026",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "role": "software engineer at Flint Solutions",
+    "highlights": [
+      "Landing page and frontend pages UI",
+      "Animations and scroll-driven entrance effects",
+      "Multilingual support - French, Spanish, English and Chinese",
+      "Blog and contact system"
+    ],
+    "description": "Moroccan import-export agency with on-ground reps in China and Turkey, handling everything from supplier sourcing to final delivery.",
+    "image": "/optimized/ultex.webp",
+    "popupImage": "/optimized/ultex.webp"
+  },
+  {
+    "slug": "morish",
+    "title": "Morish",
+    "website": "https://morish.ma/",
+    "year": "2026",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "MySQL"
+    ],
+    "role": "software engineer at Flint Solutions",
+    "highlights": [
+      "Landing page and frontend pages UI",
+      "Product catalogue with categories, filters and product details",
+      "Admin dashboard - products, categories, blogs, orders, clients, promo codes, employees and permissions",
+      "Auth, user profiles, order history and contact management"
+    ],
+    "description": "Moroccan e-commerce platform for flowers and plants - from landing page to full admin dashboard.",
+    "image": "/optimized/morish.webp",
+    "popupImage": "/optimized/morish.webp"
+  },
+  {
+    "slug": "digitalkm",
+    "title": "Digital KM",
+    "website": "https://www.digitalkm.store/",
+    "year": "2025",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "role": "software engineer",
+    "highlights": [
+      "Landing page and frontend pages UI",
+      "Product catalogue for digital subscriptions and licenses",
+      "Admin dashboard - products, categories, orders, clients, promo codes and permissions",
+      "Auth, user profiles, order history and full deployment"
+    ],
+    "description": "Moroccan e-commerce platform for digital products and subscriptions - built and deployed end to end.",
+    "image": "/optimized/digitalkm.webp",
+    "popupImage": "/optimized/digitalkm.webp"
+  },
+  {
+    "slug": "mypkfmobileapp",
+    "title": "MyPKF Mobile app",
+    "website": "",
+    "year": "2025",
+    "tags": [
+      "React Native",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "role": "software engineer",
+    "highlights": [
+      "Mobile app built with React Native for iOS and Android",
+      "Manager dashboard to track team time across projects",
+      "REST API with Express and MongoDB",
+      "Full deployment - mobile, web and backend"
+    ],
+    "description": "Time tracking app for teams - employees log daily hours per project, managers get a clear view of time spent across the board.",
+    "image": "/optimized/mypkf.webp",
+    "popupImage": "/optimized/mypkf.webp"
+  }
+]
