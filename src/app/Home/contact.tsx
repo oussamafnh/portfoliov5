@@ -1,6 +1,8 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
+import { useForm } from "@formspree/react";
 import { motion, useInView } from "framer-motion";
 
 function RevealOnScroll({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -72,20 +74,22 @@ const contacts = [
 
 export default function Contact() {
     const [focused, setFocused] = useState<string | null>(null);
-    const [sent, setSent] = useState(false);
     const [form, setForm] = useState({ name: "", email: "", message: "" });
+    const [state, handleSubmit] = useForm("mrgwbejg");
+    const sent = state.succeeded;
+
+    useEffect(() => {
+        if (state.succeeded) {
+            setForm({ name: "", email: "", message: "" });
+        }
+    }, [state.succeeded]);
 
     const sectionRef = useRef<HTMLDivElement>(null);
     const mobileSectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: false, margin: "0px 0px -100px 0px" });
     const mobileIsInView = useInView(mobileSectionRef, { once: false, margin: "0px 0px -100px 0px" });
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        setSent(true);
-        setTimeout(() => setSent(false), 3000);
-        setForm({ name: "", email: "", message: "" });
-    };
+
 
     return (
         <section id="contact" className="relative bg-[var(--background)] flex flex-col" style={{ minHeight: "100vh" }}>
