@@ -7,6 +7,9 @@ import CustomScrollbar from "@/components/custom-scrollbar";
 import MobileNavbar from "@/components/MobileNavbar";
 import CustomCursor from "@/components/CustomCursor";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
+
+
 
 const funnelDisplay = localFont({
   src: "./assets/FunnelDisplay-Medium.ttf",
@@ -83,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body suppressHydrationWarning>
         <GoogleAnalytics gaId="G-ZPDCHL85S9" />
+        <Analytics />
         <ThemeProvider>
           <CustomCursor />
           {children}
