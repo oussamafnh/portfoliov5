@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import CustomScrollbar from "@/components/custom-scrollbar";
 import MobileNavbar from "@/components/MobileNavbar";
 import CustomCursor from "@/components/CustomCursor";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const funnelDisplay = localFont({
   src: "./assets/FunnelDisplay-Medium.ttf",
@@ -82,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
-        <GoogleTagManager gtmId="GTM-NVV4KJ2N" />
+        <GoogleAnalytics gaId="G-ZPDCHL85S9" />
         <ThemeProvider>
           <CustomCursor />
           {children}
