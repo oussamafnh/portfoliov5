@@ -9,8 +9,6 @@ import CustomCursor from "@/components/CustomCursor";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 
-
-
 const funnelDisplay = localFont({
   src: "./assets/FunnelDisplay-Medium.ttf",
   variable: "--font-funnel",
@@ -70,7 +68,10 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: BASE_URL,
-  }
+  },
+  other: {
+    "profile:job_title": "Software Engineer",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -81,6 +82,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&d))document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Oussama Fannah",
+              jobTitle: "Software Engineer",
+              url: BASE_URL,
+              email: "oussamafannah4@gmail.com",
+              telephone: "+212687953709",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Salé",
+                addressRegion: "Rabat-Salé-Kénitra",
+                addressCountry: "MA",
+              },
+              sameAs: [
+                "https://github.com/oussamafnh",
+                "https://linkedin.com/in/oussama-fannah",
+                "https://x.com/OTFnnh",
+              ],
+              mainEntityOfPage: {
+                "@type": "WebPage",
+                "@id": BASE_URL,
+              },
+            }),
           }}
         />
       </head>
