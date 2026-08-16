@@ -2,7 +2,7 @@
 import { MetadataRoute } from "next";
 import posts from "./assets/blog.json";
 
-const BASE_URL = "https://oussamafannah.com";
+const BASE_URL = "https://oussamafnh.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const blogEntries = (posts as any[]).map((post) => ({

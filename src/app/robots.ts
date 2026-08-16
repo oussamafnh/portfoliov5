@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://oussamafannah.com/sitemap.xml",
+    sitemap: "https://oussamafnh.dev/sitemap.xml",
   };
 }
