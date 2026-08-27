@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { useForm } from "@formspree/react";
+import { useForm, SubmitHandler } from "@formspree/react";
+import { FieldValues } from "@formspree/core";
 import { motion, useInView } from "framer-motion";
 
 function RevealOnScroll({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -83,7 +84,7 @@ function ContactForm({
     idPrefix = "",
     gapClass = "gap-10",
 }: {
-    handleSubmit: (e: React.FormEvent) => void;
+    handleSubmit: SubmitHandler<FieldValues, void>;
     form: FormState;
     setForm: React.Dispatch<React.SetStateAction<FormState>>;
     focused: string | null;
