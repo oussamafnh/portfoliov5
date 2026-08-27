@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useRef, useState, useEffect } from "react";
@@ -72,29 +71,139 @@ const contacts = [
     },
 ];
 
+type FormState = { name: string; email: string; message: string };
+
+function ContactForm({
+    handleSubmit,
+    form,
+    setForm,
+    focused,
+    setFocused,
+    sent,
+    idPrefix = "",
+    gapClass = "gap-10",
+}: {
+    handleSubmit: (e: React.FormEvent) => void;
+    form: FormState;
+    setForm: React.Dispatch<React.SetStateAction<FormState>>;
+    focused: string | null;
+    setFocused: (v: string | null) => void;
+    sent: boolean;
+    idPrefix?: string;
+    gapClass?: string;
+}) {
+    const fields = [
+        { id: "name", label: "NAME", type: "text", placeholder: "Your name" },
+        { id: "email", label: "EMAIL", type: "email", placeholder: "your@email.com" },
+    ];
+
+    return (
+        <form onSubmit={handleSubmit} className={`flex flex-col ${gapClass}`}>
+            {fields.map((field) => {
+                const uid = `${idPrefix}${field.id}`;
+                return (
+                    <div key={uid} className="flex flex-col gap-2">
+                        <label
+                            htmlFor={uid}
+                            className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200"
+                            style={{
+                                color: focused === uid ? "var(--main)" : "var(--foreground)",
+                                opacity: focused === uid ? 1 : 0.35,
+                            }}
+                        >
+                            {field.label}
+                        </label>
+                        <div className="relative">
+                            <input
+                                id={uid}
+                                name={field.id}
+                                type={field.type}
+                                placeholder={field.placeholder}
+                                value={form[field.id as keyof FormState]}
+                                onChange={(e) => setForm({ ...form, [field.id]: e.target.value })}
+                                onFocus={() => setFocused(uid)}
+                                onBlur={() => setFocused(null)}
+                                required
+                                className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px]"
+                            />
+                            <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
+                            <motion.div
+                                className="absolute bottom-0 left-0 h-px bg-[var(--main)]"
+                                animate={{ width: focused === uid ? "100%" : "0%" }}
+                                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                            />
+                        </div>
+                    </div>
+                );
+            })}
+
+            <div className="flex flex-col gap-2">
+                <label
+                    htmlFor={`${idPrefix}message`}
+                    className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200"
+                    style={{
+                        color: focused === `${idPrefix}message` ? "var(--main)" : "var(--foreground)",
+                        opacity: focused === `${idPrefix}message` ? 1 : 0.35,
+                    }}
+                >
+                    MESSAGE
+                </label>
+                <div className="relative">
+                    <textarea
+                        id={`${idPrefix}message`}
+                        name="message"
+                        placeholder="Tell me about your project..."
+                        rows={5}
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        onFocus={() => setFocused(`${idPrefix}message`)}
+                        onBlur={() => setFocused(null)}
+                        required
+                        className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px] resize-none"
+                    />
+                    <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
+                    <motion.div
+                        className="absolute bottom-0 left-0 h-px bg-[var(--main)]"
+                        animate={{ width: focused === `${idPrefix}message` ? "100%" : "0%" }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                </div>
+            </div>
+
+            <div className="flex items-center justify-between">
+                <motion.span
+                    className="font-mono text-[11px] tracking-wide"
+                    animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 8, color: "var(--main)" }}
+                    transition={{ duration: 0.3 }}
+                >
+                    Sent. Talk soon.
+                </motion.span>
+                <SendButton sent={sent} />
+            </div>
+        </form>
+    );
+}
+
 export default function Contact() {
     const [focused, setFocused] = useState<string | null>(null);
-    const [form, setForm] = useState({ name: "", email: "", message: "" });
+    const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
     const [state, handleSubmit] = useForm("mrgwbejg");
     const sent = state.succeeded;
 
     useEffect(() => {
-        if (state.succeeded) {
+        if (sent) {
             setForm({ name: "", email: "", message: "" });
         }
-    }, [state.succeeded]);
+    }, [sent]);
 
     const sectionRef = useRef<HTMLDivElement>(null);
     const mobileSectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: false, margin: "0px 0px -100px 0px" });
     const mobileIsInView = useInView(mobileSectionRef, { once: false, margin: "0px 0px -100px 0px" });
 
-
-
     return (
         <section id="contact" className="relative bg-[var(--background)] flex flex-col" style={{ minHeight: "100vh" }}>
 
-            {/* DESKTOP */}
             <div className="hidden lg:flex w-[78%] mx-auto items-center flex-1">
                 <div className="w-full flex flex-row gap-0" ref={sectionRef}>
                     <div className="flex flex-col justify-between w-[50%] pr-20 gap-16">
@@ -156,41 +265,22 @@ export default function Contact() {
 
                     <div className="w-[50%] pl-20">
                         <RevealOnScroll delay={0.2}>
-                            <form onSubmit={handleSubmit} className="flex flex-col gap-10">
-                                {[
-                                    { id: "name", label: "NAME", type: "text", placeholder: "Your name" },
-                                    { id: "email", label: "EMAIL", type: "email", placeholder: "your@email.com" },
-                                ].map((field) => (
-                                    <div key={field.id} className="flex flex-col gap-2">
-                                        <label htmlFor={field.id} className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === field.id ? "var(--main)" : "var(--foreground)", opacity: focused === field.id ? 1 : 0.35 }}>{field.label}</label>
-                                        <div className="relative">
-                                            <input id={field.id} type={field.type} placeholder={field.placeholder} value={form[field.id as keyof typeof form]} onChange={(e) => setForm({ ...form, [field.id]: e.target.value })} onFocus={() => setFocused(field.id)} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px]" />
-                                            <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
-                                            <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === field.id ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
-                                        </div>
-                                    </div>
-                                ))}
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="message" className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === "message" ? "var(--main)" : "var(--foreground)", opacity: focused === "message" ? 1 : 0.35 }}>MESSAGE</label>
-                                    <div className="relative">
-                                        <textarea id="message" placeholder="Tell me about your project..." rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} onFocus={() => setFocused("message")} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px] resize-none" />
-                                        <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
-                                        <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === "message" ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
-                                    </div>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                    <motion.span className="font-mono text-[11px] tracking-wide" animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 8, color: "var(--main)" }} transition={{ duration: 0.3 }}>Sent. Talk soon.</motion.span>
-                                    <SendButton sent={sent} />
-                                </div>
-                            </form>
+                            <ContactForm
+                                handleSubmit={handleSubmit}
+                                form={form}
+                                setForm={setForm}
+                                focused={focused}
+                                setFocused={setFocused}
+                                sent={sent}
+                                idPrefix="desktop-"
+                                gapClass="gap-10"
+                            />
                         </RevealOnScroll>
                     </div>
                 </div>
             </div>
 
-            {/* MOBILE */}
             <div className="flex lg:hidden flex-col flex-1 px-6 pt-20 pb-10 gap-12" ref={mobileSectionRef}>
-
                 <div className="flex flex-col gap-2">
                     {["LET'S BUILD", "SOMETHING"].map((word, i) => (
                         <div key={word} className="overflow-hidden">
@@ -225,33 +315,16 @@ export default function Contact() {
                 </RevealOnScroll>
 
                 <RevealOnScroll delay={0.1}>
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-                        {[
-                            { id: "name", label: "NAME", type: "text", placeholder: "Your name" },
-                            { id: "email", label: "EMAIL", type: "email", placeholder: "your@email.com" },
-                        ].map((field) => (
-                            <div key={field.id} className="flex flex-col gap-2">
-                                <label htmlFor={`mobile-${field.id}`} className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === `mobile-${field.id}` ? "var(--main)" : "var(--foreground)", opacity: focused === `mobile-${field.id}` ? 1 : 0.35 }}>{field.label}</label>
-                                <div className="relative">
-                                    <input id={`mobile-${field.id}`} type={field.type} placeholder={field.placeholder} value={form[field.id as keyof typeof form]} onChange={(e) => setForm({ ...form, [field.id]: e.target.value })} onFocus={() => setFocused(`mobile-${field.id}`)} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px]" />
-                                    <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
-                                    <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === `mobile-${field.id}` ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
-                                </div>
-                            </div>
-                        ))}
-                        <div className="flex flex-col gap-2">
-                            <label htmlFor="mobile-message" className="font-mono text-[10px] tracking-[0.25em] transition-colors duration-200" style={{ color: focused === "mobile-message" ? "var(--main)" : "var(--foreground)", opacity: focused === "mobile-message" ? 1 : 0.35 }}>MESSAGE</label>
-                            <div className="relative">
-                                <textarea id="mobile-message" placeholder="Tell me about your project..." rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} onFocus={() => setFocused("mobile-message")} onBlur={() => setFocused(null)} required className="w-full bg-transparent text-[var(--foreground)] placeholder-[var(--foreground)]/20 font-light pb-3 outline-none text-[15px] resize-none" />
-                                <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/10" />
-                                <motion.div className="absolute bottom-0 left-0 h-px bg-[var(--main)]" animate={{ width: focused === "mobile-message" ? "100%" : "0%" }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} />
-                            </div>
-                        </div>
-                        <div className="flex items-center justify-between">
-                            <SendButton sent={sent} />
-                            <motion.span className="font-mono text-[11px] tracking-wide" animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 8, color: "var(--main)" }} transition={{ duration: 0.3 }}>Sent. Talk soon.</motion.span>
-                        </div>
-                    </form>
+                    <ContactForm
+                        handleSubmit={handleSubmit}
+                        form={form}
+                        setForm={setForm}
+                        focused={focused}
+                        setFocused={setFocused}
+                        sent={sent}
+                        idPrefix="mobile-"
+                        gapClass="gap-8"
+                    />
                 </RevealOnScroll>
 
                 <RevealOnScroll delay={0.5}>
@@ -263,7 +336,7 @@ export default function Contact() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={s.label}
-                                className="flex items-center justify-center w-10 h-10  text-[var(--foreground)]/40 hover:text-[var(--main)] hover:border-[var(--main)]/40 transition-colors duration-200 cursor-pointer"
+                                className="flex items-center justify-center w-10 h-10 text-[var(--foreground)]/40 hover:text-[var(--main)] hover:border-[var(--main)]/40 transition-colors duration-200 cursor-pointer"
                                 whileHover={{ scale: 1.12, y: -2 }}
                                 whileTap={{ scale: 0.95 }}
                                 initial={{ opacity: 0, y: 16 }}
@@ -275,7 +348,6 @@ export default function Contact() {
                         ))}
                     </div>
                 </RevealOnScroll>
-
             </div>
 
             <div className="hidden md:flex w-full justify-center pb-8 mt-auto">
