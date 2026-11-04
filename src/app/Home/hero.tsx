@@ -701,7 +701,17 @@ function LetsCallButton() {
           color: var(--background);
         }
       `}</style>
-      <Link href="/#contact" aria-label="Let's Talk" className="lets-talk-btn">
+      <Link
+        href="/#contact"
+        aria-label="Let's Talk"
+        className="lets-talk-btn"
+        onClick={(e) => {
+          const el = document.getElementById("contact");
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth" });
+        }}
+      >
         <span className="circle" aria-hidden="true">
           <span className="icon arrow" />
         </span>

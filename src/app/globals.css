@@ -2,24 +2,24 @@
 
 :root {
   --background: #f6f6f4;
-  --foreground: #1a1a1a;
-  --main: #059669;
-  --secondary: #1a1a1a;
+  --foreground: #131313;
+  --main: #5ac25a;
+  --secondary: #131313;
   --nav-bg: #bbb9b9;
   --nav-item-active-bg: #f6f6f4;
-  --nav-item-active-text: #1a1a1a;
-  --nav-item-inactive-text: #1a1a1a;
-  --logo-fill: #1a1a1a;
+  --nav-item-active-text: #131313;
+  --nav-item-inactive-text: #131313;
+  --logo-fill: #131313;
 }
 
 .dark {
-  --background: #111111;
+  --background: #131313;
   --foreground: #f6f6f4;
-  --main: #10b981;
+  --main: #5ac25a;
   --secondary: #f6f6f4;
   --nav-bg: #4f4f4f;
   --nav-item-active-bg: #f6f6f4;
-  --nav-item-active-text: #111111;
+  --nav-item-active-text: #131313;
   --nav-item-inactive-text: #f6f6f4;
   --logo-fill: #f6f6f4;
 }

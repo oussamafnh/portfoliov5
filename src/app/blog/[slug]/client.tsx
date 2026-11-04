@@ -85,7 +85,7 @@ export default function BlogPostClient({ post }: { post: any }) {
             </motion.div>
           </FadeOnScroll>
 
-          <FadeOnScroll>
+          <FadeOnScroll className="-mt-4 lg:-mt-7">
             <div className="flex flex-col gap-4 lg:gap-6">
               <motion.div
                 className="flex items-center gap-3 flex-wrap"
@@ -293,6 +293,38 @@ export default function BlogPostClient({ post }: { post: any }) {
           border-radius: 4px;
         }
         .blog-content pre code { background: transparent; padding: 0; color: inherit; }
+        .blog-content table {
+          display: table;
+          width: 100%;
+          table-layout: auto;
+          border-collapse: collapse;
+          margin: 1.75rem 0;
+          font-size: 0.9em;
+          line-height: 1.6;
+        }
+        .blog-content th, .blog-content td {
+          text-align: left;
+          padding: 0.7rem 1rem;
+          border-bottom: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+          vertical-align: top;
+          min-width: 8rem;
+        }
+        .blog-content th {
+          font-family: monospace;
+          font-size: 0.72em;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          font-weight: 700;
+          color: var(--main);
+          border-bottom: 1px solid var(--main);
+          white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+          .blog-content table { display: block; overflow-x: auto; }
+        }
+        .blog-content td { opacity: 0.8; }
+        .blog-content td:first-child { opacity: 1; font-weight: 600; }
+        .blog-content tbody tr:hover td { background: color-mix(in srgb, var(--main) 6%, transparent); }
         .blog-content hr {
           border: none;
           border-top: 1px solid var(--foreground);

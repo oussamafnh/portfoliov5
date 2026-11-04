@@ -58,21 +58,7 @@ function ProjectRow({
         onClick={onClick}
         className="w-full flex items-center justify-between py-5 border-b border-[var(--foreground)]/10 cursor-pointer text-left"
       >
-        <motion.div
-          className="flex items-center gap-6"
-          animate={{ x: isHovered ? 8 : 0 }}
-          transition={{ type: "spring", stiffness: 300, damping: 28 }}
-        >
-          <motion.span
-            className="font-mono text-[11px] tracking-[0.15em] tabular-nums"
-            animate={{
-              color: isHovered ? "var(--main)" : "var(--foreground)",
-              opacity: isAnyHovered && !isHovered ? 0.3 : isHovered ? 1 : 0.35,
-            }}
-            transition={{ duration: 0.2 }}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </motion.span>
+        <div className="flex items-center gap-6">
           <motion.h3
             className="font-bold tracking-tight"
             style={{ fontSize: "clamp(18px, 2.2vw, 30px)" }}
@@ -84,7 +70,7 @@ function ProjectRow({
           >
             {project.title}
           </motion.h3>
-        </motion.div>
+        </div>
         <div className="flex items-center gap-8">
           <motion.div
             className="hidden md:flex items-center gap-2"
@@ -108,11 +94,10 @@ function ProjectRow({
             <span className="font-mono text-[12px] text-[var(--foreground)]">{project.year}</span>
             <motion.span
               animate={{
-                x: isHovered ? 4 : 0,
                 color: isHovered ? "var(--main)" : "var(--foreground)",
                 opacity: isHovered ? 1 : 0.4,
               }}
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+              transition={{ duration: 0.2 }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 17L17 7" /><path d="M7 7h10v10" />
@@ -144,31 +129,24 @@ function MobileProjectRow({
     >
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between py-4 border-b border-[var(--foreground)]/10 cursor-pointer text-left active:opacity-60 transition-opacity duration-150"
+        className="w-full flex items-end justify-between gap-5 py-7 border-b border-[var(--foreground)]/10 cursor-pointer text-left active:opacity-60 transition-opacity duration-150"
       >
-        <div className="flex items-center gap-4">
-          <span className="font-mono text-[10px] tracking-[0.15em] tabular-nums text-[var(--foreground)]/30">
-            {String(index + 1).padStart(2, "0")}
+        <div className="flex min-w-0 flex-col gap-2.5">
+          <span
+            className="font-black uppercase leading-[0.92] tracking-tighter text-[var(--foreground)]"
+            style={{ fontSize: "clamp(26px, 8vw, 38px)" }}
+          >
+            {project.title}
           </span>
-          <div className="flex flex-col gap-0.5">
-            <span className="font-bold text-[16px] tracking-tight text-[var(--foreground)]">{project.title}</span>
-            <span className="font-mono text-[10px] text-[var(--foreground)]/35">{project.year}</span>
-          </div>
+          <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-[var(--foreground)]/40">
+            {project.tags.slice(0, 3).join("  /  ")}
+          </span>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            {project.tags.slice(0, 2).map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[9px] tracking-widest uppercase px-2 py-1 rounded-full border border-[var(--foreground)]/10 text-[var(--foreground)]/40"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--foreground)]/25 flex-shrink-0">
+        <div className="flex flex-shrink-0 flex-col items-end gap-3 pb-0.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--main)]">
             <path d="M7 17L17 7" /><path d="M7 7h10v10" />
           </svg>
+          <span className="font-mono text-[11px] tracking-[0.15em] text-[var(--foreground)]/40">{project.year}</span>
         </div>
       </button>
     </motion.div>
@@ -235,7 +213,7 @@ function MobileDrawer({ project, onClose }: { project: Project; onClose: () => v
             </svg>
           </button>
         </div>
-        <div ref={scrollRef} onScroll={handleScroll} className="overflow-y-auto flex-1" style={{ scrollbarWidth: "none" }}>
+        <div ref={scrollRef} onScroll={handleScroll} className="overflow-y-auto flex-1" style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}>
           {project.popupImage && (
             <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
               <Image src={project.popupImage} alt={project.title} fill className="object-cover object-top" />
@@ -322,7 +300,7 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
           ref={scrollRef}
           onScroll={handleScroll}
           className="w-full h-full bg-[var(--background)] rounded-2xl overflow-y-auto flex flex-col"
-          style={{ scrollbarWidth: "none" }}
+          style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}
         >
           <div className="sticky top-0 z-20 bg-[var(--background)] border-b border-[var(--foreground)]/8 px-10 py-5 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-4">
@@ -360,7 +338,7 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
                 <Image src={project.popupImage} alt={project.title} fill className="object-cover object-top" />
               )}
             </div>
-            <div className="lg:w-1/2 flex flex-col gap-8 p-10 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
+            <div className="lg:w-1/2 flex flex-col gap-8 p-10 overflow-y-auto" style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}>
               <div className="flex items-center gap-3 flex-wrap">
                 {project.tags.map((tag) => (
                   <span key={tag} className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-full border border-[var(--main)]/30 text-[var(--main)]">
@@ -415,6 +393,26 @@ export default function Work() {
   const containerRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
   const pendingEvent = useRef<{ clientX: number; clientY: number } | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      bodyPadding: body.style.paddingRight,
+    };
+    const scrollbar = window.innerWidth - html.clientWidth;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      html.style.overflow = prev.htmlOverflow;
+      body.style.overflow = prev.bodyOverflow;
+      body.style.paddingRight = prev.bodyPadding;
+    };
+  }, [selectedProject]);
 
   const processMove = useCallback(() => {
     if (!pendingEvent.current || !containerRef.current) return;

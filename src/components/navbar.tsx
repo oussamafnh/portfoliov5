@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, LayoutGroup, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useMotionValue } from "framer-motion";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { useTheme } from "@/components/theme-provider";
 
 const mainNavItems = [
@@ -34,12 +34,6 @@ const mainNavItems = [
   },
 ];
 
-const subNavItems = [
-  { label: "Portfolio", href: "/" },
-  { label: "Blog", href: "/blog" },
-  { label: "Linktree", href: "/linktree" },
-];
-
 function SunIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
@@ -64,60 +58,248 @@ function MoonIcon() {
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="15" height="15">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function DownloadButton() {
+  const [done, setDone] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.href = "/assets/oussamafannah.pdf";
+    link.download = "oussamafannah.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setDone(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setDone(false), 1400);
+  };
+
+  return (
+    <motion.button
+      onClick={handleDownload}
+      className="group flex items-center justify-center rounded-full flex-shrink-0 w-11 h-11 [&_svg]:transition-transform [&_svg]:duration-200 group-hover:[&_svg]:scale-110 group-active:[&_svg]:scale-90 cursor-pointer transition-colors duration-200 bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] backdrop-blur-md border border-[color:color-mix(in_srgb,var(--nav-item-inactive-text)_12%,transparent)] hover:text-[var(--main)]"
+      style={{ color: done ? "var(--main)" : "var(--nav-item-inactive-text)" }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 0.55, duration: 0.3, ease: "easeOut" }}
+      aria-label="Download CV"
+    >
+      <motion.span
+        key={done ? "check" : "arrow"}
+        initial={{ y: done ? 8 : -8, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="flex items-center justify-center"
+      >
+        {done ? <CheckIcon /> : <DownloadIcon />}
+      </motion.span>
+    </motion.button>
+  );
+}
+
+const portfolioItem = { label: "Portfolio", href: "/", sectionId: null };
+const sectionItems = mainNavItems.filter((item) => item.sectionId);
+const tailItems = mainNavItems.filter((item) => !item.sectionId);
+
+const collapse = { duration: 0.3, ease: [0.16, 1, 0.3, 1] as const };
+
+function NavLink({
+  item,
+  active,
+  onClick,
+  linkRef,
+}: {
+  item: typeof mainNavItems[0];
+  active: boolean;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  linkRef?: (el: HTMLAnchorElement | null) => void;
+}) {
+  return (
+    <Link
+      ref={linkRef}
+      href={item.href}
+      onClick={onClick}
+      className="group relative flex items-center justify-center gap-2 rounded-full h-full px-4 cursor-pointer"
+    >
+      <span
+        className="relative z-10 font-medium text-[13px] whitespace-nowrap transition-colors duration-200 group-hover:text-[var(--main)]"
+        style={{ color: active ? "var(--nav-item-active-text)" : "var(--nav-item-inactive-text)" }}
+      >
+        {item.label}
+      </span>
+    </Link>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const { theme, toggle } = useTheme();
+  const rowRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const setRef = (href: string) => (el: HTMLAnchorElement | null) => {
+    itemRefs.current[href] = el;
+  };
+  const [pending, setPending] = useState<string | null>(null);
+  const pillX = useMotionValue(0);
+  const pillW = useMotionValue(0);
+  const pillState = useRef({ x: 0, w: 0, dx: 0, dw: 0, key: null as string | null, placed: false });
+  const targetRef = useRef<string | null>(null);
+  const keepUntil = useRef(0);
+  const loopRunning = useRef(false);
+
+  const kick = useCallback(
+    (ms: number) => {
+      keepUntil.current = Math.max(keepUntil.current, performance.now() + ms);
+      if (loopRunning.current) return;
+      loopRunning.current = true;
+      let last = performance.now();
+      const tick = (now: number) => {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        const key = targetRef.current;
+        const el = key ? itemRefs.current[key] : null;
+        if (el) {
+          const st = pillState.current;
+          const tx = el.offsetLeft;
+          const tw = el.offsetWidth;
+          if (st.key !== key) {
+            if (st.placed) {
+              st.dx = st.x - tx;
+              st.dw = st.w - tw;
+            } else {
+              st.dx = 0;
+              st.dw = 0;
+            }
+            st.key = key;
+          }
+          const f = 1 - Math.exp(-dt * 18);
+          st.dx -= st.dx * f;
+          st.dw -= st.dw * f;
+          if (Math.abs(st.dx) < 0.2) st.dx = 0;
+          if (Math.abs(st.dw) < 0.2) st.dw = 0;
+          st.x = tx + st.dx;
+          st.w = tw + st.dw;
+          st.placed = true;
+          pillX.set(st.x);
+          pillW.set(st.w);
+        }
+        if (now < keepUntil.current) {
+          requestAnimationFrame(tick);
+        } else {
+          loopRunning.current = false;
+        }
+      };
+      requestAnimationFrame(tick);
+    },
+    [pillX, pillW]
+  );
+
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => kick(400));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [kick]);
 
   const isSubPage = pathname === "/blog" || pathname === "/linktree" || pathname.startsWith("/blog/");
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/") {
+      setActiveSection(null);
+      return;
+    }
 
-    const sectionIds = ["me", "work", "contact"];
-    const visibleSections = new Set<string>();
+    const ids = ["me", "work", "contact"];
+    let frame = 0;
 
-    const updateActive = () => {
-      for (const id of ["contact", "work", "me"]) {
-        if (visibleSections.has(id)) {
-          setActiveSection(id);
-          return;
+    const compute = () => {
+      frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let next: string | null = null;
+      if (atBottom && document.getElementById("contact")) {
+        next = "contact";
+      } else {
+        const line = window.innerHeight * 0.5;
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= line) next = id;
         }
       }
-      setActiveSection(null);
+      setActiveSection((prev) => (prev === next ? prev : next));
     };
 
-    const observers: IntersectionObserver[] = [];
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(compute);
+    };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            visibleSections.add(id);
-          } else {
-            visibleSections.delete(id);
-          }
-          updateActive();
-        },
-        { rootMargin: "-20% 0px -20% 0px", threshold: 0 }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
-
-    return () => observers.forEach((o) => o.disconnect());
+    compute();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [pathname]);
 
-  const currentKey = (() => {
+  const goingSub = isSubPage || pending !== null;
+  const [mode, setMode] = useState<"sections" | "portfolio">(isSubPage ? "portfolio" : "sections");
+
+  const routeKey = (() => {
     if (pathname === "/blog" || pathname.startsWith("/blog/")) return "/blog";
     if (pathname === "/linktree") return "/linktree";
-    if (pathname === "/") return "portfolio";
     if (pathname === "/" && activeSection) return `/#${activeSection}`;
     return null;
   })();
+
+  const target = pending ?? routeKey;
+
+  useEffect(() => {
+    setPending(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!goingSub) {
+      setMode("sections");
+      return;
+    }
+    const id = setTimeout(() => setMode("portfolio"), 450);
+    return () => clearTimeout(id);
+  }, [goingSub]);
+
+  useEffect(() => {
+    if (target && !targetRef.current) pillState.current.placed = false;
+    targetRef.current = target;
+    kick(1600);
+  }, [target, mode, kick]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, item: typeof mainNavItems[0]) => {
     if (!item.sectionId) return;
@@ -135,8 +317,8 @@ export default function Navbar() {
   return (
     <motion.div
       className="hidden lg:flex fixed top-0 left-0 right-0 z-50 justify-center pt-5"
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      initial={{ y: -20 }}
+      animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 300, damping: 28, mass: 0.8, delay: 0.2 }}
     >
       <div className="flex items-center justify-between w-[78%] h-12">
@@ -159,112 +341,75 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2">
-          <AnimatePresence mode="wait">
-            {isSubPage ? (
-              <motion.div
-                key="desktop-sub"
-                className="flex items-center rounded-full bg-[var(--nav-bg)] p-1 h-11"
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-              >
-                <LayoutGroup id="navbar-desktop-sub">
-                  {subNavItems.map((item) => {
-                    const isActive =
-                      item.href === "/"
-                        ? currentKey === "portfolio"
-                        : currentKey === item.href;
-                    return (
-                      <Link
+          <motion.div
+            className="relative flex items-center overflow-hidden rounded-full p-1 h-11 bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] backdrop-blur-md border border-[color:color-mix(in_srgb,var(--nav-item-inactive-text)_12%,transparent)]"
+          >
+            <div ref={rowRef} className="relative flex h-full w-max items-center">
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute bottom-0 left-0 top-0 rounded-full bg-[var(--nav-item-active-bg)]"
+                style={{ x: pillX, width: pillW }}
+                initial={false}
+                animate={{ opacity: target ? 1 : 0 }}
+                transition={{ duration: 0.2 }}
+              />
+              <AnimatePresence initial={false} mode="wait">
+                {mode === "portfolio" ? (
+                  <motion.div
+                    key="portfolio"
+                    className="flex h-full overflow-hidden"
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ width: "auto", opacity: 1 }}
+                    exit={{ width: 0, opacity: 0 }}
+                    transition={collapse}
+                  >
+                    <NavLink
+                      item={portfolioItem}
+                      active={target === portfolioItem.href}
+                      linkRef={setRef(portfolioItem.href)}
+                    />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="sections"
+                    className="flex h-full overflow-hidden"
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ width: "auto", opacity: 1 }}
+                    exit={{ width: 0, opacity: 0 }}
+                    transition={collapse}
+                  >
+                    {sectionItems.map((item) => (
+                      <NavLink
                         key={item.href}
-                        href={item.href}
-                        className="group relative flex items-center justify-center gap-2 rounded-full h-full px-4 cursor-pointer"
-                      >
-                        <AnimatePresence>
-                          {isActive && (
-                            <motion.span
-                              layoutId="active-pill-desktop-sub"
-                              className="absolute inset-0 rounded-full bg-[var(--nav-item-active-bg)]"
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              exit={{ opacity: 0 }}
-                              transition={{ type: "spring", stiffness: 400, damping: 34, mass: 0.8 }}
-                            />
-                          )}
-                        </AnimatePresence>
-                        <span
-                          className="relative z-10 font-medium text-[13px] whitespace-nowrap transition-colors duration-200 group-hover:text-[var(--main)]"
-                          style={{ color: isActive ? "var(--nav-item-active-text)" : "var(--nav-item-inactive-text)" }}
-                        >
-                          {item.label}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </LayoutGroup>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="desktop-main"
-                className="flex items-center rounded-full bg-[var(--nav-bg)] p-1 h-11"
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-              >
-                <LayoutGroup id="navbar-desktop">
-                  {mainNavItems.map((item, i) => {
-                    const isActive = currentKey === item.href || (item.href === `/#${activeSection}`);
-                    return (
-                      <motion.div
-                        key={item.href}
-                        className="h-full"
-                        initial={{ opacity: 0, y: -6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 + i * 0.06, duration: 0.3, ease: "easeOut" }}
-                      >
-                        <Link
-                          href={item.href}
-                          onClick={(e) => handleNavClick(e, item)}
-                          className="group relative flex items-center justify-center gap-2 rounded-full h-full px-4 cursor-pointer"
-                        >
-                          <AnimatePresence>
-                            {isActive && (
-                              <motion.span
-                                layoutId="active-pill-desktop"
-                                className="absolute inset-0 rounded-full bg-[var(--nav-item-active-bg)]"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                exit={{ opacity: 0 }}
-                                transition={{ type: "spring", stiffness: 400, damping: 34, mass: 0.8 }}
-                              />
-                            )}
-                          </AnimatePresence>
-                          <span
-                            className="relative z-10 font-medium text-[13px] whitespace-nowrap transition-colors duration-200 group-hover:text-[var(--main)]"
-                            style={{ color: isActive ? "var(--nav-item-active-text)" : "var(--nav-item-inactive-text)" }}
-                          >
-                            {item.label}
-                          </span>
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
-                </LayoutGroup>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                        item={item}
+                        active={target === item.href}
+                        onClick={(e) => handleNavClick(e, item)}
+                        linkRef={setRef(item.href)}
+                      />
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              {tailItems.map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  active={target === item.href}
+                  onClick={() => setPending(item.href)}
+                  linkRef={setRef(item.href)}
+                />
+              ))}
+            </div>
+          </motion.div>
+
 
           <motion.button
             onClick={toggle}
-            className="flex items-center justify-center rounded-full flex-shrink-0 w-11 h-11 cursor-pointer transition-colors duration-200 bg-[var(--nav-bg)] hover:text-[var(--main)]"
+            className="group flex items-center justify-center rounded-full flex-shrink-0 w-11 h-11 [&_svg]:transition-transform [&_svg]:duration-200 group-hover:[&_svg]:scale-110 group-active:[&_svg]:scale-90 cursor-pointer transition-colors duration-200 bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] backdrop-blur-md border border-[color:color-mix(in_srgb,var(--nav-item-inactive-text)_12%,transparent)] hover:text-[var(--main)]"
             style={{ color: "var(--nav-item-inactive-text)" }}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.6, duration: 0.3, ease: "easeOut" }}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.93 }}
             aria-label="Toggle theme"
             suppressHydrationWarning
           >

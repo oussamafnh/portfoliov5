@@ -70,95 +70,68 @@ function LinkRow({
 }) {
   const isHovered = hoveredIndex === index;
   const isAnyHovered = hoveredIndex !== null;
+  const external = link.href.startsWith("http");
 
   return (
     <motion.a
       href={link.href}
-      target={link.href.startsWith("http") ? "_blank" : undefined}
-      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="group flex items-center justify-between py-5 border-b border-[var(--foreground)]/8 cursor-pointer"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="group relative flex items-center justify-between py-6 sm:py-7 cursor-pointer"
       onMouseEnter={() => setHoveredIndex(index)}
       onMouseLeave={() => setHoveredIndex(null)}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.15 + index * 0.08, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
     >
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[var(--foreground)]/10" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--main)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+
+      <div className="flex flex-col gap-1">
+        <motion.span
+          className="font-bold tracking-tight"
+          style={{ fontSize: "clamp(20px, 3.6vw, 28px)" }}
+          animate={{
+            color: isHovered ? "var(--main)" : "var(--foreground)",
+            opacity: isAnyHovered && !isHovered ? 0.25 : 1,
+          }}
+          transition={{ duration: 0.25 }}
+        >
+          {link.label}
+        </motion.span>
+        <motion.span
+          className="font-mono text-[11px] tracking-wide text-[var(--foreground)]"
+          animate={{ opacity: isAnyHovered && !isHovered ? 0.12 : isHovered ? 0.6 : 0.35 }}
+          transition={{ duration: 0.25 }}
+        >
+          {link.sub}
+        </motion.span>
+      </div>
+
       <motion.div
-        className="flex items-center gap-5"
-        animate={{ x: isHovered ? 8 : 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 28 }}
+        className="relative h-[18px] w-[18px] shrink-0"
+        animate={{ opacity: isAnyHovered && !isHovered ? 0.12 : 1 }}
+        transition={{ duration: 0.25 }}
       >
-        <motion.span
-          className="font-mono text-[10px] tracking-[0.15em] tabular-nums"
-          animate={{
-            color: isHovered ? "var(--main)" : "var(--foreground)",
-            opacity: isAnyHovered && !isHovered ? 0.2 : isHovered ? 1 : 0.3,
-          }}
-          transition={{ duration: 0.2 }}
-        >
-          {String(index + 1).padStart(2, "0")}
-        </motion.span>
-
-        <div className="flex flex-col gap-0.5">
-          <motion.span
-            className="font-bold tracking-tight"
-            style={{ fontSize: "clamp(16px, 3vw, 22px)" }}
-            animate={{
-              color: isHovered ? "var(--main)" : "var(--foreground)",
-              opacity: isAnyHovered && !isHovered ? 0.2 : 1,
-            }}
-            transition={{ duration: 0.2 }}
-          >
-            {link.label}
-          </motion.span>
-          <motion.span
-            className="font-mono text-[11px] tracking-wide"
-            animate={{
-              color: isHovered ? "var(--main)" : "var(--foreground)",
-              opacity: isAnyHovered && !isHovered ? 0.1 : isHovered ? 0.7 : 0.35,
-            }}
-            transition={{ duration: 0.2 }}
-          >
-            {link.sub}
-          </motion.span>
-        </div>
-      </motion.div>
-
-      <div className="flex items-center gap-4">
-        <motion.span
-          animate={{
-            color: isHovered ? "var(--main)" : "var(--foreground)",
-            opacity: isAnyHovered && !isHovered ? 0.1 : isHovered ? 1 : 0.3,
-            x: isHovered ? 2 : 0,
-          }}
-          transition={{ type: "spring", stiffness: 300, damping: 28 }}
-        >
+        <span className="absolute inset-0 flex items-center justify-center text-[var(--foreground)]/35 transition-all duration-300 group-hover:-translate-y-2 group-hover:opacity-0">
           {link.icon}
-        </motion.span>
-
-        <motion.span
-          animate={{
-            color: isHovered ? "var(--main)" : "var(--foreground)",
-            opacity: isAnyHovered && !isHovered ? 0.1 : isHovered ? 1 : 0.2,
-            x: isHovered ? 3 : 0,
-          }}
-          transition={{ type: "spring", stiffness: 300, damping: 28 }}
-        >
+        </span>
+        <span className="absolute inset-0 flex translate-y-2 items-center justify-center text-[var(--main)] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <svg
-            width="14"
-            height="14"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
             <path d="M7 17L17 7" />
             <path d="M7 7h10v10" />
           </svg>
-        </motion.span>
-      </div>
+        </span>
+      </motion.div>
     </motion.a>
   );
 }
@@ -167,9 +140,9 @@ export default function LinktreeClient() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <main className="min-h-screen bg-[var(--background)] flex flex-col">
-      <div className="w-[90%] lg:w-[78%] mx-auto flex flex-col justify-center flex-1 py-32 max-w-2xl">
-        <div className="flex flex-col gap-16">
+    <main className="min-h-screen bg-[var(--background)] flex flex-col justify-center">
+      <div className="w-[90%] lg:w-[50%] mx-auto pt-40 pb-24 lg:py-32">
+        <div className="flex flex-col gap-12 lg:gap-16">
 
           <div className="flex flex-col gap-6">
             <motion.span
@@ -181,22 +154,20 @@ export default function LinktreeClient() {
               Links
             </motion.span>
 
-            <div>
-              <div className="overflow-hidden">
-                <motion.h1
-                  className="font-black uppercase leading-[0.82] tracking-tighter text-[var(--foreground)]"
-                  style={{ fontSize: "clamp(42px, 8vw, 70px)" }}
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ delay: 0.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  Oussama Fannah
-                </motion.h1>
-              </div>
+            <div className="overflow-hidden">
+              <motion.h1
+                className="font-black uppercase leading-[0.82] tracking-tighter text-[var(--foreground)]"
+                style={{ fontSize: "clamp(42px, 8vw, 70px)" }}
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ delay: 0.1, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              >
+                Oussama Fannah
+              </motion.h1>
             </div>
           </div>
 
-          <div className="flex flex-col border-t border-[var(--foreground)]/8">
+          <div className="flex flex-col border-t border-[var(--foreground)]/10">
             {LINKS.map((link, i) => (
               <LinkRow
                 key={link.href}
