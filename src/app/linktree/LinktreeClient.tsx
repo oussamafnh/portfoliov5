@@ -353,11 +353,23 @@ export default function LinktreeClient() {
     };
   }, []);
 
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   const mode = isDark ? "dark" : "light";
   const theme = THEMES[mode];
   const look = looks ? looks[mode] : null;
+  const inkSource = isMobile ? THEMES.light : theme;
+  const inkLook = isMobile ? (looks ? looks.light : null) : look;
   const bg = theme.bg ?? look?.bg ?? "var(--background)";
-  const ink = theme.ink ?? look?.ink ?? "var(--foreground)";
+  const ink = inkSource.ink ?? inkLook?.ink ?? (isMobile ? "#111111" : "var(--foreground)");
 
   useEffect(() => {
     const body = document.body;
