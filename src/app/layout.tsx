@@ -15,7 +15,7 @@ const funnelDisplay = localFont({
   display: "swap",
 });
 
-const BASE_URL = "https://oussamafnh.dev";
+const BASE_URL = "https://oussamafnh.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

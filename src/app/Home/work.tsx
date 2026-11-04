@@ -1,12 +1,19 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import { motion, useInView, useMotionValue, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useSpring,
+  AnimatePresence,
+} from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import projectsData from "../assets/projects.json";
 
-const IMG_W = 280;
+const IMG_W = 320;
+const IMG_MAX_H = 420;
 
 type Project = {
   slug: string;
@@ -24,6 +31,75 @@ type Project = {
 const projects: Project[] = Array.isArray(projectsData)
   ? (projectsData as Project[])
   : [projectsData as Project];
+
+function ArrowIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
+
+function FlyArrow({ size = 16 }: { size?: number }) {
+  const ease = "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
+  return (
+    <span className="relative block overflow-hidden" style={{ width: size, height: size }}>
+      <ArrowIcon
+        size={size}
+        className={`absolute inset-0 ${ease} group-hover:-translate-y-full group-hover:translate-x-full group-active:-translate-y-full group-active:translate-x-full`}
+      />
+      <ArrowIcon
+        size={size}
+        className={`absolute inset-0 -translate-x-full translate-y-full ${ease} group-hover:translate-x-0 group-hover:translate-y-0 group-active:translate-x-0 group-active:translate-y-0`}
+      />
+    </span>
+  );
+}
+
+function CloseIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M18 6L6 18" />
+      <path d="M6 6l12 12" />
+    </svg>
+  );
+}
+
+function VisitButton({ href }: { href: string }) {
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex h-12 w-fit items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--main)]"
+    >
+      Visit website
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)]">
+        <FlyArrow size={16} />
+      </span>
+    </Link>
+  );
+}
 
 function ProjectRow({
   project, index, onHover, isAnyHovered, isHovered, onClick,
@@ -56,56 +132,59 @@ function ProjectRow({
     >
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between py-5 border-b border-[var(--foreground)]/10 cursor-pointer text-left"
+        className="grid w-full cursor-pointer grid-cols-[64px_1fr_auto] items-center gap-5 border-b border-[var(--foreground)]/10 py-6 text-left"
       >
-        <div className="flex items-center gap-6">
-          <motion.h3
-            className="font-bold tracking-tight"
-            style={{ fontSize: "clamp(18px, 2.2vw, 30px)" }}
-            animate={{
-              color: isHovered ? "var(--main)" : "var(--foreground)",
-              opacity: isAnyHovered && !isHovered ? 0.3 : 1,
-            }}
-            transition={{ duration: 0.2 }}
-          >
-            {project.title}
-          </motion.h3>
-        </div>
+        <motion.span
+          className="font-mono text-[11px] tracking-[0.2em] text-[var(--foreground)]"
+          animate={{ opacity: isAnyHovered ? (isHovered ? 0.7 : 0.15) : 0.35 }}
+          transition={{ duration: 0.25 }}
+        >
+          {project.year}
+        </motion.span>
+
+        <motion.h3
+          className="font-light leading-[1.02] tracking-tight"
+          style={{ fontSize: "clamp(22px, 2.5vw, 38px)" }}
+          animate={{
+            x: isHovered ? 12 : 0,
+            color: isHovered ? "var(--main)" : "var(--foreground)",
+            opacity: isAnyHovered && !isHovered ? 0.2 : 1,
+          }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {project.title}
+        </motion.h3>
+
         <div className="flex items-center gap-8">
-          <motion.div
-            className="hidden md:flex items-center gap-2"
-            animate={{ opacity: isAnyHovered && !isHovered ? 0.2 : isHovered ? 1 : 0.5 }}
-            transition={{ duration: 0.2 }}
+          <motion.span
+            className="hidden max-w-[16rem] text-right font-mono text-[9px] uppercase leading-[1.8] tracking-[0.15em] text-[var(--foreground)] xl:block"
+            animate={{ opacity: isAnyHovered ? (isHovered ? 0.7 : 0.12) : 0.4 }}
+            transition={{ duration: 0.25 }}
           >
-            {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[10px] tracking-widest uppercase px-2 py-1 rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]"
-              >
-                {tag}
-              </span>
-            ))}
-          </motion.div>
-          <motion.div
-            className="flex items-center gap-3"
-            animate={{ opacity: isAnyHovered && !isHovered ? 0.2 : 0.5 }}
-            transition={{ duration: 0.2 }}
+            {project.tags.slice(0, 3).join("  /  ")}
+          </motion.span>
+          <motion.span
+            className="flex h-10 w-10 items-center justify-center rounded-full border"
+            animate={{
+              backgroundColor: isHovered ? "var(--main)" : "rgba(0,0,0,0)",
+              borderColor: isHovered
+                ? "var(--main)"
+                : "color-mix(in srgb, var(--foreground) 14%, transparent)",
+              color: isHovered ? "var(--background)" : "var(--foreground)",
+              opacity: isAnyHovered && !isHovered ? 0.2 : 1,
+            }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="font-mono text-[12px] text-[var(--foreground)]">{project.year}</span>
-            <motion.span
-              animate={{
-                color: isHovered ? "var(--main)" : "var(--foreground)",
-                opacity: isHovered ? 1 : 0.4,
-              }}
-              transition={{ duration: 0.2 }}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7" /><path d="M7 7h10v10" />
-              </svg>
-            </motion.span>
-          </motion.div>
+            <FlyArrow size={16} />
+          </motion.span>
         </div>
       </button>
+
+      <motion.div
+        className="pointer-events-none absolute bottom-0 left-0 h-px bg-[var(--main)]"
+        animate={{ width: isHovered ? "100%" : "0%" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      />
     </motion.div>
   );
 }
@@ -129,25 +208,25 @@ function MobileProjectRow({
     >
       <button
         onClick={onClick}
-        className="w-full flex items-end justify-between gap-5 py-7 border-b border-[var(--foreground)]/10 cursor-pointer text-left active:opacity-60 transition-opacity duration-150"
+        className="group flex w-full cursor-pointer items-end justify-between gap-5 border-b border-[var(--foreground)]/10 py-5 text-left transition-opacity duration-150 active:opacity-60"
       >
-        <div className="flex min-w-0 flex-col gap-2.5">
+        <div className="flex min-w-0 flex-col gap-2">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--foreground)]/35">
+            {project.year}
+          </span>
           <span
-            className="font-black uppercase leading-[0.92] tracking-tighter text-[var(--foreground)]"
-            style={{ fontSize: "clamp(26px, 8vw, 38px)" }}
+            className="font-light leading-[1.02] tracking-tight text-[var(--foreground)]"
+            style={{ fontSize: "clamp(22px, 6.5vw, 28px)" }}
           >
             {project.title}
           </span>
-          <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-[var(--foreground)]/40">
-            {project.tags.slice(0, 3).join("  /  ")}
+          <span className="block truncate whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--main)]">
+            {project.tags.join("  /  ")}
           </span>
         </div>
-        <div className="flex flex-shrink-0 flex-col items-end gap-3 pb-0.5">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--main)]">
-            <path d="M7 17L17 7" /><path d="M7 7h10v10" />
-          </svg>
-          <span className="font-mono text-[11px] tracking-[0.15em] text-[var(--foreground)]/40">{project.year}</span>
-        </div>
+        <span className="mb-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-[var(--foreground)]/14 text-[var(--foreground)]">
+          <FlyArrow size={16} />
+        </span>
       </button>
     </motion.div>
   );
@@ -175,85 +254,72 @@ function MobileDrawer({ project, onClose }: { project: Project; onClose: () => v
     >
       <motion.div className="absolute inset-0 bg-[var(--foreground)]/30" onClick={onClose} />
       <motion.div
-        className="relative z-10 bg-[var(--background)] rounded-t-3xl flex flex-col"
+        className="relative z-10 flex flex-col rounded-t-2xl bg-[var(--background)]"
         style={{ maxHeight: "90vh" }}
         initial={{ y: "100%" }}
         animate={{ y: 0 }}
         exit={{ y: "100%" }}
         transition={{ type: "spring", stiffness: 300, damping: 32, mass: 0.9 }}
       >
-        <div className="flex justify-center pt-3 pb-1 flex-shrink-0">
-          <div className="w-10 h-1 rounded-full bg-[var(--foreground)]/15" />
+        <div className="flex flex-shrink-0 justify-center pb-1 pt-3">
+          <div className="h-1 w-10 rounded-full bg-[var(--foreground)]/15" />
         </div>
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--foreground)]/8 flex-shrink-0">
-          <div className="flex items-center gap-3">
-            <h2 className="font-black uppercase tracking-tighter text-[var(--foreground)] text-[20px]">
-              {project.title}
-            </h2>
-            {project.website && project.website !== "#" && (
-              <Link
-                href={project.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-7 h-7 rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/40"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 17L17 7" /><path d="M7 7h10v10" />
-                </svg>
-              </Link>
-            )}
-          </div>
+        <div className="flex flex-shrink-0 items-center justify-between px-6 py-4">
+          <h2 className="truncate text-[24px] font-light tracking-tight text-[var(--foreground)]">
+            {project.title}
+          </h2>
           <button
             onClick={onClose}
-            className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/40 cursor-pointer"
+            className="flex h-8 w-8 flex-shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/45"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 6L6 18" /><path d="M6 6l12 12" />
-            </svg>
+            <CloseIcon size={13} />
           </button>
         </div>
-        <div ref={scrollRef} onScroll={handleScroll} className="overflow-y-auto flex-1" style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}>
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="flex-1 overflow-y-auto"
+          style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}
+        >
           {project.popupImage && (
             <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
               <Image src={project.popupImage} alt={project.title} fill className="object-cover object-top" />
             </div>
           )}
-          <div className="flex flex-col gap-6 px-6 py-6 pb-10">
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span key={tag} className="font-mono text-[9px] tracking-widest uppercase px-3 py-1.5 rounded-full border border-[var(--main)]/30 text-[var(--main)]">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <p className="font-light leading-relaxed text-[14px] text-[var(--foreground)]/70">{project.description}</p>
-            <div className="flex gap-6">
-              <div className="flex flex-col gap-1">
-                <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--main)]">Role</span>
-                <span className="font-medium text-[13px] text-[var(--foreground)]/70">{project.role}</span>
+          <div className="flex flex-col gap-8 px-6 pb-12 pt-7">
+            <p className="font-mono text-[9px] uppercase leading-[1.9] tracking-[0.15em] text-[var(--main)]">
+              {project.tags.join("  /  ")}
+            </p>
+            <p className="text-[15px] font-light leading-[1.75] text-[var(--foreground)]/75">
+              {project.description}
+            </p>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-baseline gap-4">
+                <span className="w-14 flex-shrink-0 font-mono text-[9px] uppercase tracking-[0.25em] text-[var(--foreground)]/35">Role</span>
+                <span className="text-[14px] font-normal text-[var(--foreground)]/80">{project.role}</span>
               </div>
-              <div className="flex flex-col gap-1">
-                <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--main)]">Year</span>
-                <span className="font-medium text-[13px] text-[var(--foreground)]/70">{project.year}</span>
+              <div className="flex items-baseline gap-4">
+                <span className="w-14 flex-shrink-0 font-mono text-[9px] uppercase tracking-[0.25em] text-[var(--foreground)]/35">Year</span>
+                <span className="text-[14px] font-normal text-[var(--foreground)]/80">{project.year}</span>
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--main)]">Highlights</span>
-              <div className="flex flex-col gap-2">
+              <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[var(--foreground)]/35">Highlights</span>
+              <div className="flex flex-col gap-2.5">
                 {project.highlights.map((h, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="w-1 h-1 rounded-full bg-[var(--main)] flex-shrink-0 mt-[6px]" />
-                    <span className="font-light text-[13px] text-[var(--foreground)]/60 leading-relaxed">{h}</span>
+                    <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--main)]" />
+                    <span className="text-[13px] font-light leading-[1.7] text-[var(--foreground)]/65">{h}</span>
                   </div>
                 ))}
               </div>
             </div>
+            {project.website && project.website !== "#" && <VisitButton href={project.website} />}
           </div>
         </div>
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 z-30">
+        <div className="absolute right-4 top-1/2 z-30 -translate-y-1/2">
           <div className="relative overflow-hidden rounded-full" style={{ width: "3px", height: "60px", backgroundColor: "var(--foreground)", opacity: 0.12 }}>
-            <motion.div className="absolute top-0 left-0 w-full rounded-full origin-top" style={{ backgroundColor: "var(--main)", scaleY, height: "100%" }} />
+            <motion.div className="absolute left-0 top-0 w-full origin-top rounded-full" style={{ backgroundColor: "var(--main)", scaleY, height: "100%" }} />
           </div>
         </div>
       </motion.div>
@@ -299,84 +365,71 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="w-full h-full bg-[var(--background)] rounded-2xl overflow-y-auto flex flex-col"
+          className="flex h-full w-full flex-col overflow-y-auto rounded-xl bg-[var(--background)]"
           style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}
         >
-          <div className="sticky top-0 z-20 bg-[var(--background)] border-b border-[var(--foreground)]/8 px-10 py-5 flex items-center justify-between flex-shrink-0">
-            <div className="flex items-center gap-4">
-              <h2
-                className="font-black uppercase tracking-tighter text-[var(--foreground)]"
-                style={{ fontSize: "clamp(20px, 2.5vw, 32px)" }}
-              >
-                {project.title}
-              </h2>
-              {project.website && project.website !== "#" && (
-                <Link
-                  href={project.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/40 hover:text-[var(--main)] hover:border-[var(--main)]/40 transition-colors duration-200 flex-shrink-0"
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7 17L17 7" /><path d="M7 7h10v10" />
-                  </svg>
-                </Link>
-              )}
-            </div>
+          <div className="sticky top-0 z-20 flex flex-shrink-0 items-center justify-between border-b border-[var(--foreground)]/8 bg-[var(--background)] px-10 py-5">
+            <h2
+              className="font-light tracking-tight text-[var(--foreground)]"
+              style={{ fontSize: "clamp(24px, 2.6vw, 36px)" }}
+            >
+              {project.title}
+            </h2>
             <button
               onClick={onClose}
-              className="flex items-center justify-center w-9 h-9 rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/40 hover:text-[var(--main)] hover:border-[var(--main)]/40 transition-colors duration-200 cursor-pointer"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/45 transition-colors duration-200 hover:border-[var(--main)]/40 hover:text-[var(--main)]"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 6L6 18" /><path d="M6 6l12 12" />
-              </svg>
+              <CloseIcon size={14} />
             </button>
           </div>
-          <div className="flex flex-col lg:flex-row flex-1 min-h-0">
-            <div className="lg:w-1/2 relative min-h-[300px] lg:min-h-0">
+          <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+            <div className="relative min-h-[300px] lg:min-h-0 lg:w-1/2">
               {project.popupImage && (
                 <Image src={project.popupImage} alt={project.title} fill className="object-cover object-top" />
               )}
             </div>
-            <div className="lg:w-1/2 flex flex-col gap-8 p-10 overflow-y-auto" style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}>
-              <div className="flex items-center gap-3 flex-wrap">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-full border border-[var(--main)]/30 text-[var(--main)]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <p className="font-light leading-relaxed text-[var(--foreground)]/70" style={{ fontSize: "clamp(13px, 1.1vw, 15px)" }}>
+            <div
+              className="flex flex-col gap-10 overflow-y-auto p-12 lg:w-1/2"
+              style={{ scrollbarWidth: "none", overscrollBehavior: "contain" }}
+            >
+              <p className="font-mono text-[10px] uppercase leading-[1.9] tracking-[0.15em] text-[var(--main)]">
+                {project.tags.join("  /  ")}
+              </p>
+              <p
+                className="font-light leading-[1.85] text-[var(--foreground)]/75"
+                style={{ fontSize: "clamp(14px, 1.15vw, 16px)" }}
+              >
                 {project.description}
               </p>
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Role</span>
-                  <span className="font-medium text-[14px] text-[var(--foreground)]/70">{project.role}</span>
+              <div className="grid grid-cols-2 gap-8 border-t border-[var(--foreground)]/10 pt-8">
+                <div className="flex flex-col gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--foreground)]/35">Role</span>
+                  <span className="text-[15px] font-normal text-[var(--foreground)]/80">{project.role}</span>
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Year</span>
-                  <span className="font-medium text-[14px] text-[var(--foreground)]/70">{project.year}</span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--main)]">Highlights</span>
-                  <div className="flex flex-col gap-2.5">
-                    {project.highlights.map((h, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <span className="w-1 h-1 rounded-full bg-[var(--main)] flex-shrink-0 mt-[6px]" />
-                        <span className="font-light text-[13px] text-[var(--foreground)]/60 leading-relaxed">{h}</span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="flex flex-col gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--foreground)]/35">Year</span>
+                  <span className="text-[15px] font-normal text-[var(--foreground)]/80">{project.year}</span>
                 </div>
               </div>
+              <div className="flex flex-col gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--foreground)]/35">Highlights</span>
+                <div className="flex flex-col gap-3">
+                  {project.highlights.map((h, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--main)]" />
+                      <span className="text-[14px] font-light leading-[1.7] text-[var(--foreground)]/65">{h}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              {project.website && project.website !== "#" && <VisitButton href={project.website} />}
             </div>
           </div>
         </div>
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 z-30 hidden lg:flex">
+        <div className="absolute right-4 top-1/2 z-30 hidden -translate-y-1/2 lg:flex">
           <div className="relative overflow-hidden rounded-full" style={{ width: "3px", height: "80px", backgroundColor: "var(--foreground)", opacity: 0.15 }}>
             <motion.div
-              className="absolute top-0 left-0 w-full rounded-full origin-top"
+              className="absolute left-0 top-0 w-full origin-top rounded-full"
               style={{ backgroundColor: "var(--main)", scaleY, height: "100%" }}
             />
           </div>
@@ -389,10 +442,12 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
 export default function Work() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [cursorPos, setCursorPos] = useState({ x: -9999, y: -9999 });
   const containerRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number | null>(null);
-  const pendingEvent = useRef<{ clientX: number; clientY: number } | null>(null);
+
+  const x = useMotionValue(-9999);
+  const y = useMotionValue(-9999);
+  const sx = useSpring(x, { stiffness: 260, damping: 30, mass: 0.6 });
+  const sy = useSpring(y, { stiffness: 260, damping: 30, mass: 0.6 });
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -414,40 +469,29 @@ export default function Work() {
     };
   }, [selectedProject]);
 
-  const processMove = useCallback(() => {
-    if (!pendingEvent.current || !containerRef.current) return;
-    const { clientX, clientY } = pendingEvent.current;
-    const rect = containerRef.current.getBoundingClientRect();
-    const offset = 16;
-    const imgH = 400;
-    const localX = clientX - rect.left;
-    const localY = clientY - rect.top;
-    const goLeft = clientX + offset + IMG_W > window.innerWidth;
-    const goUp = clientY + offset + imgH > window.innerHeight;
-    setCursorPos({
-      x: goLeft ? localX - offset - IMG_W : localX + offset,
-      y: goUp ? localY - offset - imgH : localY + offset,
-    });
-    rafRef.current = null;
-  }, []);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    pendingEvent.current = { clientX: e.clientX, clientY: e.clientY };
-    if (!rafRef.current) {
-      rafRef.current = requestAnimationFrame(processMove);
-    }
-  }, [processMove]);
-
   useEffect(() => {
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
+    return () => document.body.classList.remove("project-hovered");
   }, []);
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const offset = 24;
+      const localX = e.clientX - rect.left;
+      const localY = e.clientY - rect.top;
+      const goLeft = e.clientX + offset + IMG_W > window.innerWidth;
+      const goUp = e.clientY + offset + IMG_MAX_H > window.innerHeight;
+      x.set(goLeft ? localX - offset - IMG_W : localX + offset);
+      y.set(goUp ? localY - offset - IMG_MAX_H : localY + offset);
+    },
+    [x, y]
+  );
 
   return (
     <>
-      <section id="work" className="relative min-h-screen bg-[var(--background)] py-32">
-        <div className="w-[90%] lg:w-[78%] mx-auto">
+      <section id="work" className="relative min-h-screen bg-[var(--background)] pb-28 pt-24 lg:py-32">
+        <div className="mx-auto w-[90%] lg:w-[78%]">
 
           <div
             ref={containerRef}
@@ -455,7 +499,8 @@ export default function Work() {
             onMouseMove={handleMouseMove}
             onMouseLeave={() => {
               setHoveredIndex(null);
-              setCursorPos({ x: -9999, y: -9999 });
+              x.set(-9999);
+              y.set(-9999);
               document.body.classList.remove("project-hovered");
             }}
           >
@@ -473,34 +518,36 @@ export default function Work() {
               ))}
             </div>
 
-            {hoveredIndex !== null && projects[hoveredIndex] && (
-              <>
-
-                <div
-                  className="pointer-events-none absolute z-50 rounded-lg overflow-hidden"
-                  style={{
-                    width: IMG_W,
-                    left: 0,
-                    top: 0,
-                    transform: `translate(${cursorPos.x}px, ${cursorPos.y}px)`,
-                    willChange: "transform",
-                  }}
-                >
-                  <Image
-                    src={projects[hoveredIndex].image}
-                    alt={projects[hoveredIndex].title}
-                    width={IMG_W}
-                    height={400}
-                    className="w-full h-auto object-cover object-top block"
-                    style={{ maxHeight: 400 }}
-                    priority
-                  />
-                </div>
-              </>
-            )}
+            <motion.div
+              className="pointer-events-none absolute left-0 top-0 z-50"
+              style={{ x: sx, y: sy, width: IMG_W, willChange: "transform" }}
+            >
+              <AnimatePresence mode="wait">
+                {hoveredIndex !== null && projects[hoveredIndex] && (
+                  <motion.div
+                    key={projects[hoveredIndex].slug}
+                    className="overflow-hidden rounded-lg"
+                    initial={{ opacity: 0, scale: 0.92, clipPath: "inset(0 0 100% 0)" }}
+                    animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0% 0)" }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <Image
+                      src={projects[hoveredIndex].image}
+                      alt={projects[hoveredIndex].title}
+                      width={IMG_W}
+                      height={IMG_MAX_H}
+                      className="block h-auto w-full object-cover object-top"
+                      style={{ maxHeight: IMG_MAX_H }}
+                      priority
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           </div>
 
-          <div className="lg:hidden border-t border-[var(--foreground)]/10">
+          <div className="border-t border-[var(--foreground)]/10 lg:hidden">
             {projects.map((project, i) => (
               <MobileProjectRow
                 key={project.slug}

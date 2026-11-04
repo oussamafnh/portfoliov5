@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence, useMotionValue } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useTheme } from "@/components/theme-provider";
 
@@ -126,7 +126,7 @@ const portfolioItem = { label: "Portfolio", href: "/", sectionId: null };
 const sectionItems = mainNavItems.filter((item) => item.sectionId);
 const tailItems = mainNavItems.filter((item) => !item.sectionId);
 
-const collapse = { duration: 0.3, ease: [0.16, 1, 0.3, 1] as const };
+const collapse = { duration: 0.55, ease: [0.65, 0, 0.35, 1] as const };
 
 function NavLink({
   item,
@@ -199,7 +199,7 @@ export default function Navbar() {
             }
             st.key = key;
           }
-          const f = 1 - Math.exp(-dt * 18);
+          const f = 1 - Math.exp(-dt * 11);
           st.dx -= st.dx * f;
           st.dw -= st.dw * f;
           if (Math.abs(st.dx) < 0.2) st.dx = 0;
@@ -287,18 +287,13 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!goingSub) {
-      setMode("sections");
-      return;
-    }
-    const id = setTimeout(() => setMode("portfolio"), 450);
-    return () => clearTimeout(id);
+    setMode(goingSub ? "portfolio" : "sections");
   }, [goingSub]);
 
   useEffect(() => {
     if (target && !targetRef.current) pillState.current.placed = false;
     targetRef.current = target;
-    kick(1600);
+    kick(1800);
   }, [target, mode, kick]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, item: typeof mainNavItems[0]) => {
@@ -353,43 +348,38 @@ export default function Navbar() {
                 animate={{ opacity: target ? 1 : 0 }}
                 transition={{ duration: 0.2 }}
               />
-              <AnimatePresence initial={false} mode="wait">
-                {mode === "portfolio" ? (
-                  <motion.div
-                    key="portfolio"
-                    className="flex h-full overflow-hidden"
-                    initial={{ width: 0, opacity: 0 }}
-                    animate={{ width: "auto", opacity: 1 }}
-                    exit={{ width: 0, opacity: 0 }}
-                    transition={collapse}
-                  >
-                    <NavLink
-                      item={portfolioItem}
-                      active={target === portfolioItem.href}
-                      linkRef={setRef(portfolioItem.href)}
-                    />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="sections"
-                    className="flex h-full overflow-hidden"
-                    initial={{ width: 0, opacity: 0 }}
-                    animate={{ width: "auto", opacity: 1 }}
-                    exit={{ width: 0, opacity: 0 }}
-                    transition={collapse}
-                  >
-                    {sectionItems.map((item) => (
-                      <NavLink
-                        key={item.href}
-                        item={item}
-                        active={target === item.href}
-                        onClick={(e) => handleNavClick(e, item)}
-                        linkRef={setRef(item.href)}
-                      />
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <motion.div
+                className="flex h-full overflow-hidden"
+                initial={false}
+                animate={{ width: mode === "sections" ? "auto" : 0, opacity: mode === "sections" ? 1 : 0 }}
+                transition={collapse}
+                aria-hidden={mode !== "sections"}
+                inert={mode !== "sections" ? true : undefined}
+              >
+                {sectionItems.map((item) => (
+                  <NavLink
+                    key={item.href}
+                    item={item}
+                    active={target === item.href}
+                    onClick={(e) => handleNavClick(e, item)}
+                    linkRef={setRef(item.href)}
+                  />
+                ))}
+              </motion.div>
+              <motion.div
+                className="flex h-full overflow-hidden"
+                initial={false}
+                animate={{ width: mode === "portfolio" ? "auto" : 0, opacity: mode === "portfolio" ? 1 : 0 }}
+                transition={collapse}
+                aria-hidden={mode !== "portfolio"}
+                inert={mode !== "portfolio" ? true : undefined}
+              >
+                <NavLink
+                  item={portfolioItem}
+                  active={target === portfolioItem.href}
+                  linkRef={setRef(portfolioItem.href)}
+                />
+              </motion.div>
               {tailItems.map((item) => (
                 <NavLink
                   key={item.href}

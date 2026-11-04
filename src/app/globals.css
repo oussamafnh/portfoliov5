@@ -3,7 +3,7 @@
 :root {
   --background: #f6f6f4;
   --foreground: #131313;
-  --main: #5ac25a;
+  --main: #469446;
   --secondary: #131313;
   --nav-bg: #bbb9b9;
   --nav-item-active-bg: #f6f6f4;
@@ -30,15 +30,20 @@
   --color-main: var(--main);
   --color-secondary: var(--secondary);
   --font-funnel: var(--font-funnel);
+
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 800;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-funnel), Arial, Helvetica, sans-serif;
+  font-family: var(--font-funnel);
   transition: background 0.3s ease, color 0.3s ease;
 }
-
 
 body::after {
   content: "";

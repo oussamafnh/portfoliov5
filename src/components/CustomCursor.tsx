@@ -4,10 +4,21 @@ import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
   const [isPointer, setIsPointer] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setEnabled(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
     const cursor = cursorRef.current;
     if (!cursor) return;
 
@@ -19,7 +30,7 @@ export default function CustomCursor() {
       mouseX = e.clientX;
       mouseY = e.clientY;
 
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
 
       const target = e.target as Element;
       const clickable = target.closest(
@@ -39,9 +50,7 @@ export default function CustomCursor() {
     };
 
     const loop = () => {
-      if (cursor) {
-        cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-      }
+      cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
       rafId = requestAnimationFrame(loop);
     };
 
@@ -58,14 +67,18 @@ export default function CustomCursor() {
       document.removeEventListener("mouseenter", onMouseEnter);
       cancelAnimationFrame(rafId);
       document.documentElement.style.cursor = "";
+      setIsVisible(false);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>
       <style>{`
-        * { cursor: none !important; }
+        @media (hover: hover) and (pointer: fine) {
+          * { cursor: none !important; }
+        }
 
         .cursor-root {
           position: fixed;
@@ -100,13 +113,11 @@ export default function CustomCursor() {
           opacity: 0 !important;
         }
 
-        /* Light mode */
         .cursor-path {
           fill: #111111;
           stroke: #F6F6F4;
         }
 
-        /* Dark mode: swap */
         .dark .cursor-path {
           fill: #F6F6F4;
           stroke: #111111;
@@ -120,7 +131,6 @@ export default function CustomCursor() {
       >
         <div className="cursor-inner">
 
-          {/* Normal arrow cursor */}
           <svg
             height="22"
             viewBox="0 0 121 115"
@@ -135,7 +145,6 @@ export default function CustomCursor() {
             />
           </svg>
 
-          {/* Pointer hand cursor */}
           <svg
             height="22"
             viewBox="0 0 104 120"

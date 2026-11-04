@@ -3,21 +3,53 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
-function FadeOnScroll({ children, className }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["end 0.35", "end 0.0"],
-  });
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, -30]);
+const chip =
+  "rounded-full border border-[color:color-mix(in_srgb,var(--nav-item-inactive-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--foreground)]/80 backdrop-blur-md";
+
+function ArrowIcon({ className = "" }: { className?: string }) {
   return (
-    <motion.div ref={ref} style={{ opacity, y }} className={className}>
-      {children}
-    </motion.div>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
+
+function FlyArrow({ className = "h-4 w-4" }: { className?: string }) {
+  const ease = "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
+  return (
+    <span className={`relative block overflow-hidden ${className}`}>
+      <ArrowIcon
+        className={`absolute inset-0 h-full w-full ${ease} group-hover:-translate-y-full group-hover:translate-x-full group-active:-translate-y-full group-active:translate-x-full`}
+      />
+      <ArrowIcon
+        className={`absolute inset-0 h-full w-full -translate-x-full translate-y-full ${ease} group-hover:translate-x-0 group-hover:translate-y-0 group-active:translate-x-0 group-active:translate-y-0`}
+      />
+    </span>
+  );
+}
+
+function BackButton() {
+  return (
+    <Link
+      href="/blog"
+      className="group inline-flex h-12 w-full items-center justify-between gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--main)] active:bg-[var(--main)] lg:w-fit lg:justify-start"
+    >
+      All articles
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)]">
+        <FlyArrow className="h-4 w-4" />
+      </span>
+    </Link>
   );
 }
 
@@ -53,60 +85,15 @@ export default function BlogPostClient({ post }: { post: any }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="w-[90%] lg:w-[50%] mx-auto pt-40 pb-24 lg:py-32">
+      <div className="mx-auto w-[92%] pb-24 pt-10 lg:w-[50%] lg:py-32">
         <div className="flex flex-col gap-8 lg:gap-12">
 
-          <FadeOnScroll>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
-            >
-              <Link
-                href="/blog"
-                className="group flex items-center gap-2 font-mono text-[11px] tracking-[0.15em] uppercase text-[var(--foreground)]/35 hover:text-[var(--main)] transition-colors duration-200 w-fit"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="rotate-180 group-hover:-translate-x-1 transition-transform duration-200"
-                >
-                  <path d="M7 17L17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-                All posts
-              </Link>
-            </motion.div>
-          </FadeOnScroll>
-
-          <FadeOnScroll className="-mt-4 lg:-mt-7">
+          <>
             <div className="flex flex-col gap-4 lg:gap-6">
-              <motion.div
-                className="flex items-center gap-3 flex-wrap"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-              >
-                {post.tags.map((tag: string) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[10px] tracking-widest uppercase text-[var(--main)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </motion.div>
-
-              <div className="overflow-hidden">
+              <div className="max-w-[80%] overflow-hidden pb-1 lg:max-w-none">
                 <motion.h1
-                  className="font-black leading-[1.05] tracking-tight text-[var(--foreground)]"
-                  style={{ fontSize: "clamp(26px, 6vw, 52px)" }}
+                  className="font-normal leading-[1.12] tracking-tight text-[var(--foreground)]"
+                  style={{ fontSize: "clamp(30px, 6vw, 56px)" }}
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
@@ -115,31 +102,25 @@ export default function BlogPostClient({ post }: { post: any }) {
                 </motion.h1>
               </div>
 
-              <motion.div
-                className="flex items-center gap-4"
+              <motion.p
+                className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--foreground)]/40"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
               >
-                <span className="font-mono text-[11px] text-[var(--foreground)]/35 tracking-wide">
-                  {new Date(post.date).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </span>
-                <span className="w-px h-3 bg-[var(--foreground)]/15" />
-                <span className="font-mono text-[11px] text-[var(--foreground)]/35 tracking-wide">
-                  {post.readTime}
-                </span>
-              </motion.div>
+                {new Date(post.date).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </motion.p>
             </div>
-          </FadeOnScroll>
+          </>
 
           {post.coverImage && (
-            <FadeOnScroll>
+            <>
               <motion.div
-                className="relative w-full overflow-hidden rounded-lg"
+                className="relative w-full overflow-hidden rounded-xl"
                 style={{ aspectRatio: "16/9" }}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -152,11 +133,14 @@ export default function BlogPostClient({ post }: { post: any }) {
                   className="object-cover"
                   priority
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+                <span className={`absolute left-3 top-3 ${chip}`}>{post.tags[0]}</span>
+                <span className={`absolute bottom-3 right-3 ${chip}`}>{post.readTime}</span>
               </motion.div>
-            </FadeOnScroll>
+            </>
           )}
 
-          <FadeOnScroll>
+          <>
             <motion.article
               className="blog-content"
               initial={{ opacity: 0, y: 24 }}
@@ -164,40 +148,22 @@ export default function BlogPostClient({ post }: { post: any }) {
               transition={{ duration: 0.7, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
-          </FadeOnScroll>
+          </>
 
-          <FadeOnScroll>
+          <>
             <motion.div
-              className="pt-6 lg:pt-8 border-t border-[var(--foreground)]/8 flex items-center justify-between"
+              className="flex flex-col gap-4 border-t border-[var(--foreground)]/10 pt-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-8"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65, ease: "easeOut" }}
             >
-              <Link
-                href="/blog"
-                className="group flex items-center gap-2 font-mono text-[11px] tracking-[0.15em] uppercase text-[var(--foreground)]/35 hover:text-[var(--main)] transition-colors duration-200"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="rotate-180 group-hover:-translate-x-1 transition-transform duration-200"
-                >
-                  <path d="M7 17L17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-                All posts
-              </Link>
-              <span className="font-mono text-[11px] text-[var(--foreground)]/20 tracking-wide">
+              <BackButton />
+
+              <span className="text-center font-mono text-[11px] tracking-wide text-[var(--foreground)]/30 lg:text-right">
                 Oussama Fannah
               </span>
             </motion.div>
-          </FadeOnScroll>
+          </>
 
         </div>
       </div>
@@ -211,17 +177,16 @@ export default function BlogPostClient({ post }: { post: any }) {
         }
         .blog-content h2 {
           font-size: clamp(18px, 5vw, 28px);
-          font-weight: 900;
-          letter-spacing: -0.03em;
+          font-weight: 500;
+          letter-spacing: -0.02em;
           color: var(--foreground);
           margin-top: 2.5rem;
           margin-bottom: 0.75rem;
-          text-transform: uppercase;
         }
         .blog-content h3 {
           font-size: clamp(15px, 4vw, 21px);
-          font-weight: 700;
-          letter-spacing: -0.02em;
+          font-weight: 500;
+          letter-spacing: -0.01em;
           color: var(--foreground);
           margin-top: 2rem;
           margin-bottom: 0.75rem;
@@ -229,9 +194,15 @@ export default function BlogPostClient({ post }: { post: any }) {
         .blog-content p {
           margin-bottom: 1.25rem;
           opacity: 0.8;
+          text-align: justify;
+          hyphens: auto;
+        }
+        .blog-content li, .blog-content blockquote {
+          text-align: justify;
+          hyphens: auto;
         }
         .blog-content strong {
-          font-weight: 700;
+          font-weight: 500;
           color: var(--foreground);
           opacity: 1;
         }
@@ -252,7 +223,7 @@ export default function BlogPostClient({ post }: { post: any }) {
         }
         .blog-content ul, .blog-content ol {
           margin: 1.25rem 0;
-          padding-left: 1.25rem;
+          padding-left: 0;
           display: flex;
           flex-direction: column;
           gap: 0.5rem;
@@ -263,6 +234,7 @@ export default function BlogPostClient({ post }: { post: any }) {
           padding-left: 1rem;
           opacity: 0.8;
         }
+
         .blog-content ul li::before {
           content: "";
           position: absolute;
@@ -273,7 +245,7 @@ export default function BlogPostClient({ post }: { post: any }) {
           border-radius: 50%;
           background: var(--main);
         }
-        .blog-content ol li { list-style: decimal; opacity: 0.8; }
+        .blog-content ol li { list-style: decimal inside; opacity: 0.8; }
         .blog-content pre {
           background: var(--foreground);
           color: var(--background);
@@ -314,7 +286,7 @@ export default function BlogPostClient({ post }: { post: any }) {
           font-size: 0.72em;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          font-weight: 700;
+          font-weight: 500;
           color: var(--main);
           border-bottom: 1px solid var(--main);
           white-space: nowrap;
@@ -323,7 +295,7 @@ export default function BlogPostClient({ post }: { post: any }) {
           .blog-content table { display: block; overflow-x: auto; }
         }
         .blog-content td { opacity: 0.8; }
-        .blog-content td:first-child { opacity: 1; font-weight: 600; }
+        .blog-content td:first-child { opacity: 1; font-weight: 400; }
         .blog-content tbody tr:hover td { background: color-mix(in srgb, var(--main) 6%, transparent); }
         .blog-content hr {
           border: none;

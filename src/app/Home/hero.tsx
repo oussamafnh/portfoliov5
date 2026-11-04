@@ -299,9 +299,9 @@ function SlideWhenVisible({ children, className }: { children: React.ReactNode; 
 
 function TechPill({ name, color, svg }: { name: string; color: string; svg: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 mr-3 py-2 transition-colors duration-200 w-fit">
-      <span style={{ color }}>{svg}</span>
-      <span className="text-[12px] font-medium text-[var(--foreground)]/70 whitespace-nowrap">{name}</span>
+    <div className="group flex items-center gap-2 mr-4 py-2 w-fit">
+      <span className="transition-transform duration-300 group-hover:scale-110" style={{ color }}>{svg}</span>
+      <span className="text-[12px] font-normal text-[var(--foreground)]/60 whitespace-nowrap transition-colors duration-300 group-hover:text-[var(--foreground)]">{name}</span>
     </div>
   );
 }
@@ -351,7 +351,7 @@ export default function Hero() {
                   transition={{ delay: 0.65, duration: 0.7, ease: "easeOut" }}
                 >
                   Hi! I&apos;m{" "}
-                  <strong className="font-bold text-[var(--foreground)]">Oussama Fannah</strong>
+                  <span className="font-normal text-[var(--foreground)]">Oussama Fannah</span>
                   , a software engineer based in Sale, Rabat. I build modern web applications, from frontend architecture to backend systems and everything in between.
                 </motion.p>
               </FadeWhenVisible>
@@ -388,7 +388,13 @@ export default function Hero() {
               {bioLines.map((line, i) => (
                 <FadeWhenVisible key={i}>
                   <RevealOnScroll delay={i * 0.08}>
-                    <p className="font-light leading-[1.8] text-[clamp(14px,1.2vw,17px)] text-[var(--foreground)]/65">
+                    <p
+                      className={
+                        i === 0
+                          ? "font-normal leading-[1.55] tracking-tight text-[clamp(18px,1.7vw,25px)] text-[var(--foreground)]/90 mb-4"
+                          : "font-light leading-[1.8] text-[clamp(14px,1.1vw,16px)] text-[var(--foreground)]/55"
+                      }
+                    >
                       {line}
                     </p>
                   </RevealOnScroll>
@@ -464,12 +470,12 @@ export default function Hero() {
             transition={{ delay: 0.9, duration: 0.7, ease: "easeOut" }}
           >
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-1 items-end">
-                <span className="font-light leading-tight text-[clamp(11px,1.1vw,14px)] text-[var(--foreground)]/45">
-                  {s.label}
-                </span>
-                <span className="font-black leading-none tabular-nums text-[clamp(11px,1.1vw,14px)] text-[var(--main)]">
+              <div key={s.label} className="flex flex-col gap-0.5 items-end">
+                <span className="font-medium leading-none tabular-nums text-[clamp(13px,1.2vw,16px)] text-[var(--main)]">
                   {s.value}
+                </span>
+                <span className="font-light leading-tight text-[clamp(10px,0.9vw,12px)] text-[var(--foreground)]/45">
+                  {s.label}
                 </span>
               </div>
             ))}
@@ -480,7 +486,7 @@ export default function Hero() {
       {/* MOBILE */}
       <div className="flex lg:hidden flex-col bg-[var(--background)]">
 
-        <div className="flex flex-col min-h-screen px-6 pt-24 pb-10">
+        <div className="flex flex-col min-h-screen px-6 pt-24 pb-28">
           <div className="flex-1 flex flex-col justify-center gap-8">
             <div>
               <div className="overflow-hidden">
@@ -512,7 +518,7 @@ export default function Hero() {
               transition={{ delay: 0.7, duration: 0.7, ease: "easeOut" }}
             >
               Hi! I&apos;m{" "}
-              <strong className="font-bold text-[var(--foreground)]">Oussama Fannah</strong>
+              <span className="font-normal text-[var(--foreground)]">Oussama Fannah</span>
               , a software engineer based in Sale, Rabat. I build modern web applications, from frontend architecture to backend systems and everything in between.
             </motion.p>
 
@@ -527,14 +533,14 @@ export default function Hero() {
 
           <div className="flex flex-col gap-4">
             <motion.div
-              className="grid grid-cols-3 gap-4 border-t border-[var(--foreground)]/10 pt-6"
+              className="grid grid-cols-3 gap-4 pt-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1, duration: 0.7, ease: "easeOut" }}
             >
               {mobileStats.map((s) => (
-                <div key={s.label} className="flex flex-col items-center gap-1 text-center">
-                  <span className="font-black text-[22px] tabular-nums text-[var(--main)] leading-none">{s.value}</span>
+                <div key={s.label} className="flex flex-col items-center gap-0.5 text-center">
+                  <span className="font-medium text-[15px] tabular-nums text-[var(--main)] leading-none">{s.value}</span>
                   <span className="font-light text-[10px] text-[var(--foreground)]/40 leading-tight">{s.label}</span>
                 </div>
               ))}
@@ -558,7 +564,13 @@ export default function Hero() {
           <div className="flex flex-col gap-3">
             {bioLines.map((line, i) => (
               <RevealOnScroll key={i} delay={i * 0.06}>
-                <p className="font-light leading-[1.75] text-[14px] text-[var(--foreground)]/65">
+                <p
+                  className={
+                    i === 0
+                      ? "font-normal leading-[1.55] tracking-tight text-[18px] text-[var(--foreground)]/90 mb-1"
+                      : "font-light leading-[1.75] text-[14px] text-[var(--foreground)]/55"
+                  }
+                >
                   {line}
                 </p>
               </RevealOnScroll>
@@ -618,105 +630,40 @@ export default function Hero() {
   );
 }
 
+function ArrowIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M7 7 17 17" />
+      <path d="M17 8v9H8" />
+    </svg>
+  );
+}
+
 function LetsCallButton() {
   return (
-    <>
-      <style>{`
-        .lets-talk-btn {
-          position: relative;
-          display: inline-block;
-          cursor: pointer;
-          outline: none;
-          border: 0;
-          vertical-align: middle;
-          text-decoration: none;
-          background: transparent;
-          padding: 0;
-          font-size: inherit;
-          font-family: inherit;
-          width: 12rem;
-          height: auto;
-        }
-        .lets-talk-btn .circle {
-          transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
-          position: relative;
-          display: block;
-          margin: 0;
-          width: 3rem;
-          height: 3rem;
-          background: var(--foreground);
-          border-radius: 1.625rem;
-        }
-        .lets-talk-btn .circle .icon {
-          transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
-          position: absolute;
-          top: 0;
-          bottom: 0;
-          margin: auto;
-          background: var(--background);
-        }
-        .lets-talk-btn .circle .icon.arrow {
-          left: 0.625rem;
-          width: 1.125rem;
-          height: 0.125rem;
-          background: none;
-        }
-        .lets-talk-btn .circle .icon.arrow::before {
-          position: absolute;
-          content: "";
-          top: -0.29rem;
-          right: 0.0625rem;
-          width: 0.625rem;
-          height: 0.625rem;
-          border-top: 0.125rem solid var(--background);
-          border-right: 0.125rem solid var(--background);
-          transform: rotate(45deg);
-        }
-        .lets-talk-btn .button-text {
-          transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          margin: 0 0 0 1.4rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: var(--foreground);
-          font-weight: 800;
-          font-size: 14px;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-        }
-        .lets-talk-btn:hover .circle {
-          width: 100%;
-          background: var(--secondary);
-        }
-        .lets-talk-btn:hover .circle .icon.arrow {
-          background: var(--background);
-          transform: translate(1rem, 0);
-        }
-        .lets-talk-btn:hover .button-text {
-          color: var(--background);
-        }
-      `}</style>
-      <Link
-        href="/#contact"
-        aria-label="Let's Talk"
-        className="lets-talk-btn"
-        onClick={(e) => {
-          const el = document.getElementById("contact");
-          if (!el) return;
-          e.preventDefault();
-          el.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        <span className="circle" aria-hidden="true">
-          <span className="icon arrow" />
-        </span>
-        <span className="button-text">Let&apos;s Talk</span>
-      </Link>
-    </>
+    <Link
+      href="/#contact"
+      aria-label="Let's talk"
+      onClick={(e) => {
+        const el = document.getElementById("contact");
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+      }}
+      className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--main)]"
+    >
+      Let&apos;s talk
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] transition-transform duration-300 group-hover:rotate-45">
+        <ArrowIcon className="h-4 w-4" />
+      </span>
+    </Link>
   );
 }
