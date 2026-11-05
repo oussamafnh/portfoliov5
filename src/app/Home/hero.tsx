@@ -4,8 +4,6 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-// const heroTag = "Available for full-time opportunities";
-
 const stats = [
   { value: "3+", label: "Years of Experience" },
   { value: "20+", label: "Completed Projects" },
@@ -316,8 +314,8 @@ export default function Hero() {
   return (
     <section className="relative flex flex-col bg-[var(--background)]">
 
-      <div className="hidden lg:flex w-[78%] mx-auto" style={{ height: "200vh" }}>
-        <div className="flex flex-col w-[70%]">
+      <div className="relative hidden lg:flex w-[78%] mx-auto" style={{ height: "200vh" }}>
+        <div className="relative z-10 flex flex-col w-[70%]">
           <div className="flex flex-col justify-between h-screen py-40">
             <div />
             <div className="flex flex-col gap-10">
@@ -351,7 +349,7 @@ export default function Hero() {
                   transition={{ delay: 0.65, duration: 0.7, ease: "easeOut" }}
                 >
                   Hi! I&apos;m{" "}
-                  <span className="font-normal text-[var(--foreground)]">Oussama Fannah</span>
+                  <span className="font-normal text-[var(--foreground)] underline decoration-[var(--blush)] decoration-2 underline-offset-[5px]">Oussama Fannah</span>
                   , a software engineer based in Sale, Rabat. I build modern web applications, from frontend architecture to backend systems and everything in between.
                 </motion.p>
               </FadeWhenVisible>
@@ -462,7 +460,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="w-[30%] sticky top-0 h-screen flex flex-col justify-end items-end pb-40 pl-8">
+        <div className="w-[30%] sticky top-0 z-10 h-screen flex flex-col justify-end items-end pb-40 pl-8">
           <motion.div
             className="flex flex-col gap-6"
             initial={{ opacity: 0, y: 18 }}
@@ -518,7 +516,7 @@ export default function Hero() {
               transition={{ delay: 0.7, duration: 0.7, ease: "easeOut" }}
             >
               Hi! I&apos;m{" "}
-              <span className="font-normal text-[var(--foreground)]">Oussama Fannah</span>
+              <span className="font-normal text-[var(--foreground)] underline decoration-[var(--blush)] decoration-2 underline-offset-[5px]">Oussama Fannah</span>
               , a software engineer based in Sale, Rabat. I build modern web applications, from frontend architecture to backend systems and everything in between.
             </motion.p>
 
@@ -658,7 +656,7 @@ function LetsCallButton() {
         e.preventDefault();
         el.scrollIntoView({ behavior: "smooth" });
       }}
-      className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--main)]"
+      className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--blush)] hover:text-[#131313]"
     >
       Let&apos;s talk
       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] transition-transform duration-300 group-hover:rotate-45">

@@ -91,7 +91,7 @@ function VisitButton({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-12 w-fit items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--main)]"
+      className="group inline-flex h-12 w-fit items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--blush)] hover:text-[#131313]"
     >
       Visit website
       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)]">
@@ -166,11 +166,11 @@ function ProjectRow({
           <motion.span
             className="flex h-10 w-10 items-center justify-center rounded-full border"
             animate={{
-              backgroundColor: isHovered ? "var(--main)" : "rgba(0,0,0,0)",
+              backgroundColor: isHovered ? "var(--blush)" : "rgba(0,0,0,0)",
               borderColor: isHovered
-                ? "var(--main)"
+                ? "var(--blush)"
                 : "color-mix(in srgb, var(--foreground) 14%, transparent)",
-              color: isHovered ? "var(--background)" : "var(--foreground)",
+              color: isHovered ? "#131313" : "var(--foreground)",
               opacity: isAnyHovered && !isHovered ? 0.2 : 1,
             }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -181,7 +181,7 @@ function ProjectRow({
       </button>
 
       <motion.div
-        className="pointer-events-none absolute bottom-0 left-0 h-px bg-[var(--main)]"
+        className="pointer-events-none absolute bottom-0 left-0 h-px bg-[var(--blush)]"
         animate={{ width: isHovered ? "100%" : "0%" }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       />
@@ -308,7 +308,7 @@ function MobileDrawer({ project, onClose }: { project: Project; onClose: () => v
               <div className="flex flex-col gap-2.5">
                 {project.highlights.map((h, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--main)]" />
+                    <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--blush)]" />
                     <span className="text-[13px] font-light leading-[1.7] text-[var(--foreground)]/65">{h}</span>
                   </div>
                 ))}
@@ -319,7 +319,7 @@ function MobileDrawer({ project, onClose }: { project: Project; onClose: () => v
         </div>
         <div className="absolute right-4 top-1/2 z-30 -translate-y-1/2">
           <div className="relative overflow-hidden rounded-full" style={{ width: "3px", height: "60px", backgroundColor: "var(--foreground)", opacity: 0.12 }}>
-            <motion.div className="absolute left-0 top-0 w-full origin-top rounded-full" style={{ backgroundColor: "var(--main)", scaleY, height: "100%" }} />
+            <motion.div className="absolute left-0 top-0 w-full origin-top rounded-full" style={{ backgroundColor: "var(--blush)", scaleY, height: "100%" }} />
           </div>
         </div>
       </motion.div>
@@ -377,7 +377,7 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
             </h2>
             <button
               onClick={onClose}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/45 transition-colors duration-200 hover:border-[var(--main)]/40 hover:text-[var(--main)]"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--foreground)]/15 text-[var(--foreground)]/45 transition-colors duration-200 hover:border-[var(--blush)] hover:text-[var(--main)]"
             >
               <CloseIcon size={14} />
             </button>
@@ -416,7 +416,7 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
                 <div className="flex flex-col gap-3">
                   {project.highlights.map((h, i) => (
                     <div key={i} className="flex items-start gap-3">
-                      <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--main)]" />
+                      <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--blush)]" />
                       <span className="text-[14px] font-light leading-[1.7] text-[var(--foreground)]/65">{h}</span>
                     </div>
                   ))}
@@ -430,7 +430,7 @@ function ProjectModalWrapper({ project, onClose }: { project: Project; onClose: 
           <div className="relative overflow-hidden rounded-full" style={{ width: "3px", height: "80px", backgroundColor: "var(--foreground)", opacity: 0.15 }}>
             <motion.div
               className="absolute left-0 top-0 w-full origin-top rounded-full"
-              style={{ backgroundColor: "var(--main)", scaleY, height: "100%" }}
+              style={{ backgroundColor: "var(--blush)", scaleY, height: "100%" }}
             />
           </div>
         </div>

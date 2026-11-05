@@ -354,6 +354,7 @@ export default function LinktreeClient() {
   }, []);
 
   const [isMobile, setIsMobile] = useState(false);
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
@@ -370,6 +371,8 @@ export default function LinktreeClient() {
   const inkLook = isMobile ? (looks ? looks.light : null) : look;
   const bg = theme.bg ?? look?.bg ?? "var(--background)";
   const ink = inkSource.ink ?? inkLook?.ink ?? (isMobile ? "#111111" : "var(--foreground)");
+  const ready = isDark !== null && looks !== null && !!loaded[theme.src];
+  const markLoaded = (src: string) => setLoaded((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
 
   useEffect(() => {
     const body = document.body;
@@ -392,8 +395,8 @@ export default function LinktreeClient() {
       <motion.div
         className="relative aspect-[1448/1086] w-[max(100vw,calc(100svh_*_1.3334))] shrink-0 lg:w-[min(1448px,100vw,calc(100svh_*_1.3334))]"
         style={{ transformOrigin: "50% 0%" }}
-        initial={reduce ? false : { opacity: 0, y: -56, rotate: 3.2 }}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: -56, rotate: 3.2 }}
+        animate={ready ? { opacity: 1, y: 0, rotate: 0 } : undefined}
         transition={{
           opacity: { duration: 0.6 },
           y: { type: "spring", stiffness: 70, damping: 15 },
@@ -417,24 +420,21 @@ export default function LinktreeClient() {
               priority
               unoptimized
               draggable={false}
+              onLoad={() => markLoaded(theme.src)}
+              onError={() => markLoaded(theme.src)}
               className="pointer-events-none h-auto w-full select-none"
             />
           )}
 
+          {ready && (
           <div
-            className="absolute flex flex-col"
-            style={
-              {
-                ...CARD_STYLE,
-                visibility: isDark === null ? "hidden" : "visible",
-                padding: "4.4cqw 1.6cqw 1.6cqw",
-                "--ink": ink,
-              } as CSSProperties
-            }
+            className="absolute"
+            style={{ ...CARD_STYLE, "--ink": ink } as CSSProperties}
           >
+          <div className="flex h-full flex-col" style={{ padding: "5cqw 1.6cqw 4cqw" }}>
             <div
               className="flex flex-col"
-              style={{ paddingInline: "3.4cqw", paddingBottom: "4cqw", gap: "6cqw" }}
+              style={{ paddingInline: "3.4cqw", paddingBottom: "6cqw", gap: "8cqw" }}
             >
               <div className="overflow-hidden">
                 <motion.div
@@ -448,7 +448,7 @@ export default function LinktreeClient() {
 
               <motion.div
                 className="flex items-center justify-between font-light leading-none"
-                style={{ fontSize: "max(10px, 4.2cqw)" }}
+                style={{ fontSize: "max(11px, 5.2cqw)" }}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -486,6 +486,8 @@ export default function LinktreeClient() {
               </div>
             </div>
           </div>
+          </div>
+          )}
         </motion.div>
       </motion.div>
       </div>

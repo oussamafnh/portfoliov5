@@ -56,7 +56,7 @@ function LinkLabel({ item }: { item: LinkItem }) {
     if (!item.external) return <>{item.label}</>;
     return (
         <span className="inline-flex items-center gap-2">
-            <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-[length:100%_1px] group-active:bg-[length:100%_1px]">
+            <span className="bg-[linear-gradient(var(--blush),var(--blush))] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-[length:100%_1px] group-active:bg-[length:100%_1px]">
                 {item.label}
             </span>
             <FlyArrow className="h-3.5 w-3.5" />
@@ -109,7 +109,7 @@ function InlineField({
             />
             <span className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/15" />
             <motion.span
-                className="absolute bottom-0 left-0 h-px bg-[var(--main)]"
+                className="absolute bottom-0 left-0 h-px bg-[var(--blush)]"
                 animate={{ width: focused === id ? "100%" : "0%" }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             />
@@ -193,7 +193,7 @@ export default function Contact() {
                                         />
                                         <div className="absolute bottom-0 left-0 right-0 h-px bg-[var(--foreground)]/15" />
                                         <motion.div
-                                            className="absolute bottom-0 left-0 h-px bg-[var(--main)]"
+                                            className="absolute bottom-0 left-0 h-px bg-[var(--blush)]"
                                             animate={{ width: focused === "message" ? "100%" : "0%" }}
                                             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                                         />
@@ -210,7 +210,7 @@ export default function Contact() {
                                         <button
                                             type="submit"
                                             disabled={state.submitting}
-                                            className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--main)] disabled:opacity-60"
+                                            className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--foreground)] pl-6 pr-2 text-[13px] font-medium text-[var(--background)] transition-colors duration-300 hover:bg-[var(--blush)] hover:text-[#131313] disabled:opacity-60"
                                         >
                                             {sent ? "Sent" : state.submitting ? "Sending" : "Send message"}
                                             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] transition-transform duration-300 group-hover:rotate-45">

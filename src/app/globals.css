@@ -5,6 +5,7 @@
   --foreground: #131313;
   --main: #469446;
   --secondary: #131313;
+  --blush: #feb192;
   --nav-bg: #bbb9b9;
   --nav-item-active-bg: #f6f6f4;
   --nav-item-active-text: #131313;
@@ -17,6 +18,7 @@
   --foreground: #f6f6f4;
   --main: #5ac25a;
   --secondary: #f6f6f4;
+  --blush: #feb192;
   --nav-bg: #4f4f4f;
   --nav-item-active-bg: #f6f6f4;
   --nav-item-active-text: #131313;
@@ -29,6 +31,7 @@
   --color-foreground: var(--foreground);
   --color-main: var(--main);
   --color-secondary: var(--secondary);
+  --color-blush: var(--blush);
   --font-funnel: var(--font-funnel);
 
   --font-weight-medium: 400;

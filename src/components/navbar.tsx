@@ -312,9 +312,7 @@ export default function Navbar() {
   return (
     <motion.div
       className="hidden lg:flex fixed top-0 left-0 right-0 z-50 justify-center pt-5"
-      initial={{ y: -20 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 28, mass: 0.8, delay: 0.2 }}
+      initial={false}
     >
       <div className="flex items-center justify-between w-[78%] h-12">
 
@@ -338,7 +336,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <motion.div
             className="relative flex items-center overflow-hidden rounded-full p-1 h-11 bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] backdrop-blur-md border border-[color:color-mix(in_srgb,var(--nav-item-inactive-text)_12%,transparent)]"
-          >
+                      >
             <div ref={rowRef} className="relative flex h-full w-max items-center">
               <motion.span
                 aria-hidden
@@ -397,10 +395,7 @@ export default function Navbar() {
             onClick={toggle}
             className="group flex items-center justify-center rounded-full flex-shrink-0 w-11 h-11 [&_svg]:transition-transform [&_svg]:duration-200 group-hover:[&_svg]:scale-110 group-active:[&_svg]:scale-90 cursor-pointer transition-colors duration-200 bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] backdrop-blur-md border border-[color:color-mix(in_srgb,var(--nav-item-inactive-text)_12%,transparent)] hover:text-[var(--main)]"
             style={{ color: "var(--nav-item-inactive-text)" }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, duration: 0.3, ease: "easeOut" }}
-            aria-label="Toggle theme"
+                        aria-label="Toggle theme"
             suppressHydrationWarning
           >
             <motion.span
