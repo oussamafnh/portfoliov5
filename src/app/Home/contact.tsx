@@ -137,9 +137,9 @@ export default function Contact() {
             style={{ minHeight: "100vh" }}
         >
             <div className="mx-auto flex w-[88%] flex-1 flex-col pb-24 pt-20 lg:w-[78%] lg:pb-16 lg:pt-32">
-                <div ref={headRef} className="max-w-[80%] overflow-hidden pb-2 lg:max-w-none">
+                <div ref={headRef} className="overflow-hidden pb-2">
                     <motion.h2
-                        className="font-light leading-[1.05] tracking-tight text-[var(--foreground)] text-[clamp(36px,11vw,48px)] lg:text-[clamp(48px,6.4vw,96px)]"
+                        className="font-light leading-[1.05] tracking-tight text-[var(--foreground)] text-[clamp(34px,10vw,38px)] lg:text-[clamp(48px,6.4vw,96px)]"
                         initial={{ y: "105%" }}
                         animate={headInView ? { y: 0 } : { y: "105%" }}
                         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
