@@ -93,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: "Oussama Fannah",
               jobTitle: "Software Engineer",
               url: BASE_URL,
-              email: "oussamafannah4@gmail.com",
+              email: "fannahoussama4@gmail.com",
               telephone: "+212687953709",
               address: {
                 "@type": "PostalAddress",

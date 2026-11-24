@@ -65,7 +65,7 @@ function LinkLabel({ item }: { item: LinkItem }) {
 }
 
 const links: LinkItem[] = [
-    { kicker: "Email", label: "oussamafannah4@gmail.com", href: "mailto:oussamafannah4@gmail.com", external: false },
+    { kicker: "Email", label: "fannahoussama4@gmail.com", href: "mailto:fannahoussama4@gmail.com", external: false },
     { kicker: "Phone", label: "+212 687 953 709", href: "tel:+212687953709", external: false },
     { kicker: "LinkedIn", label: "Click here", href: "https://linkedin.com/in/oussama-fannah", external: true },
     { kicker: "GitHub", label: "Click here", href: "https://github.com/oussama-fannah", external: true },
