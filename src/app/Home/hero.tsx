@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const stats = [
   { value: "3+", label: "Years of Experience" },
@@ -304,6 +304,54 @@ function TechPill({ name, color, svg }: { name: string; color: string; svg: Reac
   );
 }
 
+const TZ = "Africa/Casablanca";
+
+/** Live local time for Sale / Rabat (rendered after mount to avoid hydration mismatch). */
+function useRabatTime() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    setNow(new Date());
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
+
+function HeroStatus() {
+  const now = useRabatTime();
+  const [hh, mm] = now
+    ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }).format(now).split(":")
+    : ["--", "--"];
+  const tz = now
+    ? new Intl.DateTimeFormat("en-GB", { timeZone: TZ, timeZoneName: "short" }).formatToParts(now).find((p) => p.type === "timeZoneName")?.value
+    : "";
+
+  const items = [
+    { value: "Available", label: "for new projects" },
+    { value: `${hh}:${mm}`, label: `Sale / Rabat, Morocco${tz ? ` · ${tz}` : ""}` },
+  ];
+
+  return (
+    <motion.div
+      className="flex flex-col gap-6"
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.9, duration: 0.7, ease: "easeOut" }}
+    >
+      {items.map((s) => (
+        <div key={s.label} className="flex flex-col gap-0.5 items-end">
+          <span className="font-medium leading-none tabular-nums text-[clamp(13px,1.2vw,16px)] text-[var(--main)]">
+            {s.value}
+          </span>
+          <span className="font-light leading-tight text-[clamp(10px,0.9vw,12px)] text-[var(--foreground)]/45">
+            {s.label}
+          </span>
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
 const mobileStats = [
   { value: "3+", label: "Years of Experience" },
   { value: "20+", label: "Completed Projects" },
@@ -315,6 +363,11 @@ export default function Hero() {
     <section className="relative flex flex-col bg-[var(--background)]">
 
       <div className="relative hidden lg:flex w-[78%] mx-auto" style={{ height: "200vh" }}>
+        {/* top-right of the first screen only: scrolls away with the headline */}
+        <div className="absolute right-0 top-0 z-10 flex h-screen w-[30%] flex-col items-end justify-start pl-8 pt-40">
+          <HeroStatus />
+        </div>
+
         <div className="relative z-10 flex flex-col w-[70%]">
           <div className="flex flex-col justify-between h-screen py-40">
             <div />

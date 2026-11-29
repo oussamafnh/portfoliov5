@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "dotsafari",
+    "title": "Dot Safari",
+    "website": "https://dotsafari.oussamafnh.com",
+    "year": "2026",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "three.js",
+      "Framer Motion"
+    ],
+    "role": "Solo project - design and development",
+    "highlights": [
+      "Interactive 3D globe made of dots - spin it, click an orange dot and the globe slides aside while a panel opens with the city's name, country and description",
+      "Auto explore hops to a random city every 10 seconds; Space view adds stars and an icy-blue glass edge to the globe",
+      "Hundreds of cities stored in a single JSON file, with a built-in dev-only editor to add or change places by clicking dots on the globe",
+      "About page, SEO tags and a link-preview image - desktop only, phones get an \"open on desktop\" message"
+    ],
+    "description": "A 3D dotted globe you can spin and click to land in a city, built with React, three.js and Framer Motion.",
+    "image": "/optimized/dotsafari.webp",
+    "popupImage": "/optimized/dotsafari.webp"
+  }
+]
