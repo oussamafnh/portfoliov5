@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f6f4;
-  --foreground: #131313;
-  --main: #469446;
-  --secondary: #131313;
-  --blush: #feb192;
-  --nav-bg: #bbb9b9;
-  --nav-item-active-bg: #f6f6f4;
-  --nav-item-active-text: #131313;
-  --nav-item-inactive-text: #131313;
-  --logo-fill: #131313;
+  --background: #f5f5f5;
+  --foreground: #000000;
+  --main: #d92d20;
+  --secondary: #000000;
+  --blush: #ffb3ab;
+  --nav-bg: #dcdcdc;
+  --nav-item-active-bg: #f5f5f5;
+  --nav-item-active-text: #000000;
+  --nav-item-inactive-text: #000000;
+  --logo-fill: #000000;
 }
 
 .dark {
-  --background: #131313;
-  --foreground: #f6f6f4;
-  --main: #5ac25a;
-  --secondary: #f6f6f4;
-  --blush: #feb192;
-  --nav-bg: #4f4f4f;
-  --nav-item-active-bg: #f6f6f4;
-  --nav-item-active-text: #131313;
-  --nav-item-inactive-text: #f6f6f4;
-  --logo-fill: #f6f6f4;
+  --background: #000000;
+  --foreground: #ffffff;
+  --main: #ff5a4f;
+  --secondary: #ffffff;
+  --blush: #ffb3ab;
+  --nav-bg: #1a1a1a;
+  --nav-item-active-bg: #ffffff;
+  --nav-item-active-text: #000000;
+  --nav-item-inactive-text: #ffffff;
+  --logo-fill: #ffffff;
 }
 
 @theme inline {

@@ -85,6 +85,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var A='bis_skin_checked';function c(n){if(n.nodeType===1){if(n.hasAttribute(A))n.removeAttribute(A);var l=n.querySelectorAll('['+A+']');for(var i=0;i<l.length;i++)l[i].removeAttribute(A);}}new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].type==='attributes'){m[i].target.removeAttribute(A);}else{for(var j=0;j<m[i].addedNodes.length;j++)c(m[i].addedNodes[j]);}}}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:[A]});})();`,
+          }}
+        />
+        <script
+          suppressHydrationWarning
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -120,8 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <CustomCursor />
           {children}
-          <Navbar />
-          <MobileNavbar />
+          {/* <MobileNavbar /> */}
           <CustomScrollbar />
         </ThemeProvider>
       </body>

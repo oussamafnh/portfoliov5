@@ -49,7 +49,7 @@ export default function LinktreePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <LinktreeClient />
+      {/* <LinktreeClient /> */}
     </>
   );
 }
